@@ -1,0 +1,2300 @@
+{
+  "version": "0.1.0",
+  "looks": [
+    {
+      "id": "v1-01-m",
+      "audience": "male",
+      "title": "黑色针织留一点白",
+      "style": "简约",
+      "styleTags": [
+        "简约",
+        "都市"
+      ],
+      "tags": [
+        "秋季",
+        "都市",
+        "简约",
+        "黑白配色",
+        "针织叠穿"
+      ],
+      "occasions": [],
+      "description": "黑色针织与黑色直筒裤形成统一色调，白T从下摆露出，补充明暗层次。",
+      "source": {
+        "noteId": "6a8fba3a00000000250394fb",
+        "url": "https://www.xiaohongshu.com/explore/6a8fba3a00000000250394fb",
+        "title": "ins博主秋季穿搭平替 6",
+        "author": "很会穿的Lee",
+        "variant": "Look1"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "黑色针织衫",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "针织",
+            "叠穿"
+          ],
+          "id": "v1-01-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白T恤",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "T恤",
+            "基础款"
+          ],
+          "id": "v1-01-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "黑色宽松直筒裤",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "宽松",
+            "直筒"
+          ],
+          "id": "v1-01-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-02-f",
+      "audience": "female",
+      "title": "棕色针织开衫叠格纹衬衫",
+      "style": "中性风",
+      "styleTags": [
+        "复古",
+        "中性"
+      ],
+      "tags": [
+        "日常",
+        "中性风",
+        "复古",
+        "秋冬叠穿",
+        "棕色"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "原帖提到棕色针织开衫叠格纹衬衫，再配牛仔裤。这里保留正文给出的层次关系。",
+      "source": {
+        "noteId": "696bad3c000000001a02ff2e",
+        "url": "https://www.xiaohongshu.com/explore/696bad3c000000001a02ff2e",
+        "title": "优衣库C你是会做裤子的！新款好ysl啊！",
+        "author": "LuYi",
+        "variant": "正文搭配建议·开衫叠衬衫"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "棕色针织开衫",
+          "color": "棕色",
+          "hex": "#81573e",
+          "tags": [
+            "针织",
+            "开衫",
+            "叠穿"
+          ],
+          "id": "v1-02-f-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "格纹衬衫",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "衬衫",
+            "格纹",
+            "叠穿"
+          ],
+          "id": "v1-02-f-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "牛仔裤",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "牛仔",
+            "长裤"
+          ],
+          "id": "v1-02-f-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-03-m",
+      "audience": "male",
+      "title": "牛仔衬衫的深浅叠穿",
+      "style": "复古工装",
+      "styleTags": [
+        "复古",
+        "工装"
+      ],
+      "tags": [
+        "秋季",
+        "周末",
+        "复古",
+        "工装",
+        "牛仔叠穿",
+        "上浅下深"
+      ],
+      "occasions": [
+        "周末"
+      ],
+      "description": "白T外叠牛仔衬衫，下装选颜色更深的原色直筒牛仔，沿用原文上浅下深的搭法。",
+      "source": {
+        "noteId": "6a8fba3a00000000250394fb",
+        "url": "https://www.xiaohongshu.com/explore/6a8fba3a00000000250394fb",
+        "title": "ins博主秋季穿搭平替 6",
+        "author": "很会穿的Lee",
+        "variant": "Look2"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "工装风牛仔衬衫",
+          "color": "未注明，原文说明浅于下装",
+          "hex": null,
+          "tags": [
+            "牛仔",
+            "衬衫",
+            "工装"
+          ],
+          "id": "v1-03-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白T恤",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "T恤"
+          ],
+          "id": "v1-03-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "原色直筒牛仔裤",
+          "color": "原色，具体色相未注明",
+          "hex": null,
+          "tags": [
+            "牛仔",
+            "直筒"
+          ],
+          "id": "v1-03-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-04-f",
+      "audience": "female",
+      "title": "风衣与灰色西装裤",
+      "style": "极简通勤",
+      "styleTags": [
+        "通勤"
+      ],
+      "tags": [
+        "通勤",
+        "极简",
+        "灰色",
+        "秋冬",
+        "叠穿"
+      ],
+      "occasions": [
+        "通勤"
+      ],
+      "description": "原帖把风衣列为灰色西装裤的秋冬搭配选项。外套与内搭的具体颜色没有在正文中指定。",
+      "source": {
+        "noteId": "6aa296d6000000001001d44c",
+        "url": "https://www.xiaohongshu.com/explore/6aa296d6000000001001d44c",
+        "title": "2️⃣4️⃣套🔗 通勤灰西装裤的秋冬穿搭灵感",
+        "author": "小居",
+        "variant": "正文搭配建议·风衣"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "风衣",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "风衣",
+            "长外套"
+          ],
+          "id": "v1-04-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "灰色西装裤",
+          "color": "灰色",
+          "hex": "#8b8989",
+          "tags": [
+            "西装裤",
+            "通勤"
+          ],
+          "id": "v1-04-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-05-m",
+      "audience": "male",
+      "title": "棕绿格纹配米白弯刀裤",
+      "style": "复古",
+      "styleTags": [
+        "复古"
+      ],
+      "tags": [
+        "秋季",
+        "周末",
+        "复古",
+        "格纹",
+        "浅色下装"
+      ],
+      "occasions": [
+        "周末"
+      ],
+      "description": "保留棕绿格纹衬衫，用米白弯刀裤提亮下半身，格纹与纯色形成对照。",
+      "source": {
+        "noteId": "6a8fba3a00000000250394fb",
+        "url": "https://www.xiaohongshu.com/explore/6a8fba3a00000000250394fb",
+        "title": "ins博主秋季穿搭平替 6",
+        "author": "很会穿的Lee",
+        "variant": "Look3"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "棕绿格纹衬衫",
+          "color": "棕绿格纹",
+          "hex": "#73604c",
+          "tags": [
+            "格纹",
+            "衬衫"
+          ],
+          "id": "v1-05-m-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "米白弯刀裤",
+          "color": "米白",
+          "hex": "#e3dac2",
+          "tags": [
+            "弯刀裤"
+          ],
+          "id": "v1-05-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-06-f",
+      "audience": "female",
+      "title": "黑毛领配一身白内搭",
+      "style": "韩系轻复古",
+      "styleTags": [
+        "复古",
+        "韩系"
+      ],
+      "tags": [
+        "韩系",
+        "复古",
+        "日常",
+        "黑白配色",
+        "秋冬"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "黑毛领外套包住白色内搭，下身用白色低腰微喇牛仔裤呼应。",
+      "source": {
+        "noteId": "6b0688aa000000002903cd3c",
+        "url": "https://www.xiaohongshu.com/explore/6b0688aa000000002903cd3c",
+        "title": "158 115 微胖梨形 秋冬不费力显瘦穿搭💭",
+        "author": "刺了一个梨",
+        "variant": ""
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "黑色毛领外套",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "毛领",
+            "冬季"
+          ],
+          "id": "v1-06-f-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白色打底上衣",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "打底",
+            "叠穿"
+          ],
+          "id": "v1-06-f-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "白色低腰微喇牛仔裤",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "低腰",
+            "微喇",
+            "牛仔"
+          ],
+          "id": "v1-06-f-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-07-m",
+      "audience": "male",
+      "title": "蓝灰衬衫与灰西裤",
+      "style": "轻熟通勤",
+      "styleTags": [
+        "通勤",
+        "轻熟"
+      ],
+      "tags": [
+        "秋季",
+        "通勤",
+        "轻熟",
+        "低饱和",
+        "衬衫西裤"
+      ],
+      "occasions": [
+        "通勤"
+      ],
+      "description": "蓝灰色衬衫配灰西裤，借用原文卷袖、略塞衣角的思路整理腰线。",
+      "source": {
+        "noteId": "6a8fba3a00000000250394fb",
+        "url": "https://www.xiaohongshu.com/explore/6a8fba3a00000000250394fb",
+        "title": "ins博主秋季穿搭平替 6",
+        "author": "很会穿的Lee",
+        "variant": "Look4"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "蓝灰色衬衫",
+          "color": "蓝灰色",
+          "hex": "#748697",
+          "tags": [
+            "衬衫",
+            "肌理"
+          ],
+          "id": "v1-07-m-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "灰西裤",
+          "color": "灰色",
+          "hex": "#8b8989",
+          "tags": [
+            "西裤",
+            "褶量"
+          ],
+          "id": "v1-07-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-08-f",
+      "audience": "female",
+      "title": "绿开衫搭棕色格纹裙",
+      "style": "文艺森系",
+      "styleTags": [
+        "复古"
+      ],
+      "tags": [
+        "周末",
+        "日常",
+        "文艺",
+        "复古",
+        "棕绿配色"
+      ],
+      "occasions": [
+        "周末",
+        "日常"
+      ],
+      "description": "绿色针织和棕色格纹组成偏自然的配色，图案留在半裙上。",
+      "source": {
+        "noteId": "6af6c2cf000000002a011093",
+        "url": "https://www.xiaohongshu.com/explore/6af6c2cf000000002a011093",
+        "title": "棕色格纹半身裙｜7套秋冬搭配直接抄🍂",
+        "author": "新星衣橱",
+        "variant": "绿色针织开衫"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "绿色针织开衫",
+          "color": "绿色",
+          "hex": "#627b58",
+          "tags": [
+            "开衫",
+            "针织"
+          ],
+          "id": "v1-08-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "棕色格纹半身裙",
+          "color": "棕色",
+          "hex": "#81573e",
+          "tags": [
+            "格纹",
+            "半裙"
+          ],
+          "id": "v1-08-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-09-m",
+      "audience": "male",
+      "title": "藏青工装与灰色连帽层",
+      "style": "休闲工装",
+      "styleTags": [
+        "工装",
+        "休闲"
+      ],
+      "tags": [
+        "秋冬",
+        "日常",
+        "工装",
+        "休闲",
+        "连帽叠穿"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "藏青工装夹克内叠灰色连帽上衣，再配深灰阔腿工装裤，沿用原文的休闲工装组合。",
+      "source": {
+        "noteId": "6af1d8320000000034001dc7",
+        "url": "https://www.xiaohongshu.com/explore/6af1d8320000000034001dc7",
+        "title": "建议秋冬想提升衣品的男生直接复制这几套！！",
+        "author": "麻饭同学",
+        "variant": "1"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "藏青工装夹克",
+          "color": "藏青",
+          "hex": "#283349",
+          "tags": [
+            "工装",
+            "夹克"
+          ],
+          "id": "v1-09-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "灰色连帽内搭",
+          "color": "灰色",
+          "hex": "#8b8989",
+          "tags": [
+            "连帽"
+          ],
+          "id": "v1-09-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "深灰工装阔腿裤",
+          "color": "深灰",
+          "hex": "#46474b",
+          "tags": [
+            "工装",
+            "阔腿"
+          ],
+          "id": "v1-09-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-10-f",
+      "audience": "female",
+      "title": "黑色大衣套同色针织裙",
+      "style": "暗色极简",
+      "styleTags": [
+        "简约"
+      ],
+      "tags": [
+        "出街",
+        "约会",
+        "简约",
+        "同色系",
+        "冬季"
+      ],
+      "occasions": [
+        "出街",
+        "约会"
+      ],
+      "description": "黑色大衣与黑色针织裙连成同一色块，利用大衣和针织的区别表现层次。",
+      "source": {
+        "noteId": "6aaf5ce9000000002b01ea8b",
+        "url": "https://www.xiaohongshu.com/explore/6aaf5ce9000000002b01ea8b",
+        "title": "🍂秋季一百八十六期 | 黑色大衣搭配思路",
+        "author": "Ruo淇",
+        "variant": "01"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "黑色大衣",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "大衣",
+            "长外套"
+          ],
+          "id": "v1-10-f-outer-1"
+        },
+        {
+          "slot": "dress",
+          "name": "黑色针织连衣裙",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "针织",
+            "连衣裙"
+          ],
+          "id": "v1-10-f-dress-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-11-m",
+      "audience": "male",
+      "title": "黑翻领与军绿工装裤",
+      "style": "复古通勤",
+      "styleTags": [
+        "通勤",
+        "复古",
+        "工装"
+      ],
+      "tags": [
+        "秋冬",
+        "通勤",
+        "复古",
+        "工装",
+        "格纹衬衫"
+      ],
+      "occasions": [
+        "通勤"
+      ],
+      "description": "黑色翻领夹克内叠格纹衬衫，下装保留军绿阔腿工装裤。格纹具体颜色没有在原文中说明。",
+      "source": {
+        "noteId": "6af1d8320000000034001dc7",
+        "url": "https://www.xiaohongshu.com/explore/6af1d8320000000034001dc7",
+        "title": "建议秋冬想提升衣品的男生直接复制这几套！！",
+        "author": "麻饭同学",
+        "variant": "2"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "黑色翻领夹克",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "翻领",
+            "夹克"
+          ],
+          "id": "v1-11-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "格纹衬衫",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "格纹",
+            "衬衫"
+          ],
+          "id": "v1-11-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "军绿阔腿工装裤",
+          "color": "军绿",
+          "hex": "#555e42",
+          "tags": [
+            "工装",
+            "阔腿"
+          ],
+          "id": "v1-11-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-12-f",
+      "audience": "female",
+      "title": "复古绿西装套装",
+      "style": "复古通勤",
+      "styleTags": [
+        "通勤",
+        "复古"
+      ],
+      "tags": [
+        "通勤",
+        "日常",
+        "复古",
+        "无性别",
+        "绿色",
+        "秋冬"
+      ],
+      "occasions": [
+        "通勤",
+        "日常"
+      ],
+      "description": "原帖明确提到复古绿色西装套装和带垫肩的版型。保留套装关系，内搭颜色暂不补写。",
+      "source": {
+        "noteId": "695bda0b000000000c03576d",
+        "url": "https://www.xiaohongshu.com/explore/695bda0b000000000c03576d",
+        "title": "zara折扣季西装合集18套",
+        "author": "SIIMOON",
+        "variant": "正文款式·复古绿西装套装"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "复古绿垫肩西装",
+          "color": "复古绿",
+          "hex": "#627055",
+          "tags": [
+            "西装",
+            "垫肩",
+            "复古"
+          ],
+          "id": "v1-12-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "复古绿西装套装下装",
+          "color": "复古绿",
+          "hex": "#627055",
+          "tags": [
+            "西装套装",
+            "复古"
+          ],
+          "id": "v1-12-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-13-m",
+      "audience": "male",
+      "title": "黑机能夹克配蓝格衬衫",
+      "style": "机能休闲",
+      "styleTags": [
+        "休闲",
+        "机能"
+      ],
+      "tags": [
+        "秋冬",
+        "日常",
+        "机能",
+        "休闲",
+        "蓝色叠穿"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "黑色机能夹克中露出蓝格衬衫，下身接深蓝阔腿牛仔裤，保留黑蓝配色关系。",
+      "source": {
+        "noteId": "6af1d8320000000034001dc7",
+        "url": "https://www.xiaohongshu.com/explore/6af1d8320000000034001dc7",
+        "title": "建议秋冬想提升衣品的男生直接复制这几套！！",
+        "author": "麻饭同学",
+        "variant": "3"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "黑色机能夹克",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "机能",
+            "夹克"
+          ],
+          "id": "v1-13-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "蓝格衬衫",
+          "color": "蓝色格纹",
+          "hex": "#53698d",
+          "tags": [
+            "格纹",
+            "衬衫"
+          ],
+          "id": "v1-13-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "深蓝阔腿牛仔裤",
+          "color": "深蓝",
+          "hex": "#273850",
+          "tags": [
+            "阔腿",
+            "牛仔"
+          ],
+          "id": "v1-13-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-14-f",
+      "audience": "female",
+      "title": "挺括外套搭牛仔裤",
+      "style": "松弛通勤",
+      "styleTags": [
+        "通勤",
+        "中性",
+        "松弛"
+      ],
+      "tags": [
+        "通勤",
+        "中性",
+        "松弛",
+        "秋冬"
+      ],
+      "occasions": [
+        "通勤"
+      ],
+      "description": "原帖提出用正式外套搭牛仔，给利落的肩线加一点休闲感。",
+      "source": {
+        "noteId": "6ad4b57b00000000280000cb",
+        "url": "https://www.xiaohongshu.com/explore/6ad4b57b00000000280000cb",
+        "title": "把正式穿松弛，把中性穿精致",
+        "author": "她的灵感风格on air",
+        "variant": "正文搭配建议·外套与牛仔"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "挺括外套",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "挺括",
+            "利落肩线"
+          ],
+          "id": "v1-14-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "牛仔裤",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "牛仔",
+            "长裤"
+          ],
+          "id": "v1-14-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-15-m",
+      "audience": "male",
+      "title": "棕夹克与灰咖阔腿裤",
+      "style": "松弛复古",
+      "styleTags": [
+        "复古",
+        "松弛"
+      ],
+      "tags": [
+        "秋冬",
+        "周末",
+        "复古",
+        "松弛",
+        "暖色外层"
+      ],
+      "occasions": [
+        "周末"
+      ],
+      "description": "棕色工装夹克搭黑色连帽内层，灰咖阔腿休闲裤接住外套的暖调。",
+      "source": {
+        "noteId": "6af1d8320000000034001dc7",
+        "url": "https://www.xiaohongshu.com/explore/6af1d8320000000034001dc7",
+        "title": "建议秋冬想提升衣品的男生直接复制这几套！！",
+        "author": "麻饭同学",
+        "variant": "6"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "棕工装夹克",
+          "color": "棕色",
+          "hex": "#81573e",
+          "tags": [
+            "工装",
+            "夹克"
+          ],
+          "id": "v1-15-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "黑色连帽内搭",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "连帽"
+          ],
+          "id": "v1-15-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "灰咖阔腿休闲裤",
+          "color": "灰咖",
+          "hex": "#807067",
+          "tags": [
+            "阔腿",
+            "休闲裤"
+          ],
+          "id": "v1-15-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-16-f",
+      "audience": "female",
+      "title": "麻花毛衣与鱼尾半裙",
+      "style": "复古温柔",
+      "styleTags": [
+        "复古"
+      ],
+      "tags": [
+        "日常",
+        "复古",
+        "温柔",
+        "棕色系",
+        "早秋"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "标题明确给出麻花毛衣加鱼尾半裙，正文强调棕色系。各件衣物的深浅暂未确认。",
+      "source": {
+        "noteId": "6ae17199000000002b01e0ca",
+        "url": "https://www.xiaohongshu.com/explore/6ae17199000000002b01e0ca",
+        "title": "早秋棕系🍂ootd～麻花毛衣➕鱼尾半裙氛围女主",
+        "author": "别吃了Nini",
+        "variant": "标题搭配·麻花毛衣与鱼尾半裙"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "麻花毛衣",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "针织",
+            "麻花",
+            "柔软"
+          ],
+          "id": "v1-16-f-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "鱼尾半裙",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "半裙",
+            "鱼尾"
+          ],
+          "id": "v1-16-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-17-m",
+      "audience": "male",
+      "title": "军绿飞行夹克露白衬衫",
+      "style": "日系古着",
+      "styleTags": [
+        "古着",
+        "日系"
+      ],
+      "tags": [
+        "秋冬",
+        "周末",
+        "日系",
+        "古着",
+        "飞行夹克"
+      ],
+      "occasions": [
+        "周末"
+      ],
+      "description": "军绿MA1内搭白衬衫，下身配深蓝阔腿牛仔裤，借用原文露出少许衬衫下摆的层次。",
+      "source": {
+        "noteId": "6ac71a4f000000000100bee4",
+        "url": "https://www.xiaohongshu.com/explore/6ac71a4f000000000100bee4",
+        "title": "秋冬男生这么穿，直接变很帅✅8套抄作业走起",
+        "author": "SylvesterWynn",
+        "variant": "②"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "军绿MA1飞行夹克",
+          "color": "军绿",
+          "hex": "#555e42",
+          "tags": [
+            "MA1",
+            "飞行夹克"
+          ],
+          "id": "v1-17-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白衬衫",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "衬衫"
+          ],
+          "id": "v1-17-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "深蓝阔腿牛仔裤",
+          "color": "深蓝",
+          "hex": "#273850",
+          "tags": [
+            "阔腿",
+            "牛仔"
+          ],
+          "id": "v1-17-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-18-f",
+      "audience": "female",
+      "title": "酒红针织与米白直筒裤",
+      "style": "暖调轻熟",
+      "styleTags": [
+        "轻熟"
+      ],
+      "tags": [
+        "日常",
+        "轻熟",
+        "周末",
+        "深上浅下",
+        "暖色"
+      ],
+      "occasions": [
+        "日常",
+        "周末"
+      ],
+      "description": "酒红针织是上身的重点，下装米白直筒裤让明暗更分明。",
+      "source": {
+        "noteId": "6ab80afd0000000015012a86",
+        "url": "https://www.xiaohongshu.com/explore/6ab80afd0000000015012a86",
+        "title": "酒红色这样搭，秋天真的很耐看",
+        "author": "M1iNE",
+        "variant": "① 酒红＋米白"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "酒红针织上衣",
+          "color": "酒红",
+          "hex": "#722d42",
+          "tags": [
+            "针织",
+            "秋季"
+          ],
+          "id": "v1-18-f-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "米白直筒裤",
+          "color": "米白",
+          "hex": "#e3dac2",
+          "tags": [
+            "直筒",
+            "长裤"
+          ],
+          "id": "v1-18-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-19-m",
+      "audience": "male",
+      "title": "米白底特律配黑牛仔",
+      "style": "美式工装",
+      "styleTags": [
+        "工装",
+        "美式"
+      ],
+      "tags": [
+        "秋冬",
+        "日常",
+        "美式",
+        "工装",
+        "黑白配色"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "米白底特律夹克和白T组成浅色上半身，黑牛仔裤带来明显的上下明暗对比。",
+      "source": {
+        "noteId": "6ac71a4f000000000100bee4",
+        "url": "https://www.xiaohongshu.com/explore/6ac71a4f000000000100bee4",
+        "title": "秋冬男生这么穿，直接变很帅✅8套抄作业走起",
+        "author": "SylvesterWynn",
+        "variant": "⑦"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "米白底特律夹克",
+          "color": "米白",
+          "hex": "#e3dac2",
+          "tags": [
+            "底特律",
+            "工装",
+            "夹克"
+          ],
+          "id": "v1-19-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白T恤",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "T恤"
+          ],
+          "id": "v1-19-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "黑牛仔裤",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "牛仔"
+          ],
+          "id": "v1-19-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-20-f",
+      "audience": "female",
+      "title": "白衬衫格纹短裙叠黑大衣",
+      "style": "复古学院",
+      "styleTags": [
+        "复古",
+        "学院"
+      ],
+      "tags": [
+        "校园",
+        "学院",
+        "复古",
+        "出街",
+        "叠穿"
+      ],
+      "occasions": [
+        "校园",
+        "出街"
+      ],
+      "description": "用黑色大衣压住整体轮廓，内搭白衬衫，保留格纹短裙的学院感。",
+      "source": {
+        "noteId": "6aaf5ce9000000002b01ea8b",
+        "url": "https://www.xiaohongshu.com/explore/6aaf5ce9000000002b01ea8b",
+        "title": "🍂秋季一百八十六期 | 黑色大衣搭配思路",
+        "author": "Ruo淇",
+        "variant": "06"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "黑色大衣",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "大衣",
+            "长外套"
+          ],
+          "id": "v1-20-f-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白衬衫",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "衬衫",
+            "叠穿"
+          ],
+          "id": "v1-20-f-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "格纹短裙",
+          "color": "未确认",
+          "hex": null,
+          "tags": [
+            "格纹",
+            "短裙"
+          ],
+          "id": "v1-20-f-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-21-m",
+      "audience": "male",
+      "title": "驼色夹克叠灰卫衣",
+      "style": "街头工装",
+      "styleTags": [
+        "工装",
+        "街头"
+      ],
+      "tags": [
+        "秋冬",
+        "周末",
+        "街头",
+        "工装",
+        "卫衣叠穿"
+      ],
+      "occasions": [
+        "周末"
+      ],
+      "description": "驼色Active夹克叠灰色卫衣，黑色工装裤让下半身保持简洁。",
+      "source": {
+        "noteId": "6ac71a4f000000000100bee4",
+        "url": "https://www.xiaohongshu.com/explore/6ac71a4f000000000100bee4",
+        "title": "秋冬男生这么穿，直接变很帅✅8套抄作业走起",
+        "author": "SylvesterWynn",
+        "variant": "⑧"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "驼色Active夹克",
+          "color": "驼色",
+          "hex": "#b28e68",
+          "tags": [
+            "Active",
+            "夹克"
+          ],
+          "id": "v1-21-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "灰卫衣",
+          "color": "灰色",
+          "hex": "#8b8989",
+          "tags": [
+            "卫衣"
+          ],
+          "id": "v1-21-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "黑工装裤",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "工装"
+          ],
+          "id": "v1-21-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-22-f",
+      "audience": "female",
+      "title": "蝴蝶结羊羔毛与卡其牛仔",
+      "style": "甜感校园",
+      "styleTags": [
+        "休闲",
+        "甜妹",
+        "甜感"
+      ],
+      "tags": [
+        "校园",
+        "甜妹",
+        "休闲",
+        "秋冬"
+      ],
+      "occasions": [
+        "校园"
+      ],
+      "description": "用有蝴蝶结细节的羊羔毛外套搭配卡其牛仔裤，保留日常上课的轻松感。",
+      "source": {
+        "noteId": "6ae3fe6e000000000703b996",
+        "url": "https://www.xiaohongshu.com/explore/6ae3fe6e000000000703b996",
+        "title": "简单上课穿搭",
+        "author": "一滴雨",
+        "variant": ""
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "蝴蝶结羊羔毛外套",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "羊羔毛",
+            "蝴蝶结"
+          ],
+          "id": "v1-22-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "卡其牛仔裤",
+          "color": "卡其",
+          "hex": "#ae9372",
+          "tags": [
+            "牛仔"
+          ],
+          "id": "v1-22-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-23-m",
+      "audience": "male",
+      "title": "半开领针织配水洗阔牛",
+      "style": "南欧休闲",
+      "styleTags": [
+        "休闲"
+      ],
+      "tags": [
+        "初秋",
+        "周末",
+        "南欧",
+        "休闲",
+        "水洗牛仔"
+      ],
+      "occasions": [
+        "周末"
+      ],
+      "description": "采用原文明确列出的半开领针织与水洗阔腿牛仔组合，两件衣服的具体颜色没有逐项标明。",
+      "source": {
+        "noteId": "6aadcefd0000000028037607",
+        "url": "https://www.xiaohongshu.com/explore/6aadcefd0000000028037607",
+        "title": "Ootd| 南欧老城街头的男士穿搭范本📸",
+        "author": "BongBong club",
+        "variant": "半开领组合"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "针织半开领上衣",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "针织",
+            "半开领"
+          ],
+          "id": "v1-23-m-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "水洗阔腿牛仔裤",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "水洗",
+            "牛仔",
+            "阔腿"
+          ],
+          "id": "v1-23-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-24-f",
+      "audience": "female",
+      "title": "酒红毛衣叠白衬衫",
+      "style": "法式松弛",
+      "styleTags": [
+        "通勤",
+        "复古",
+        "松弛",
+        "法式"
+      ],
+      "tags": [
+        "法式",
+        "复古",
+        "通勤",
+        "周末",
+        "叠穿"
+      ],
+      "occasions": [
+        "通勤",
+        "周末"
+      ],
+      "description": "酒红毛衣从领口露出白衬衫，配阔腿牛仔裤拉开上下装的轮廓。",
+      "source": {
+        "noteId": "6acdbba8000000001500f1ef",
+        "url": "https://www.xiaohongshu.com/explore/6acdbba8000000001500f1ef",
+        "title": "早秋本命酒红｜松弛感叠穿永不过时",
+        "author": "恩拉",
+        "variant": ""
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "酒红毛衣",
+          "color": "酒红",
+          "hex": "#722d42",
+          "tags": [
+            "毛衣",
+            "针织",
+            "叠穿"
+          ],
+          "id": "v1-24-f-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白衬衫",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "衬衫",
+            "内搭"
+          ],
+          "id": "v1-24-f-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "阔腿牛仔裤",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "阔腿",
+            "牛仔"
+          ],
+          "id": "v1-24-f-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-25-m",
+      "audience": "male",
+      "title": "灰色硬壳配阔腿工装",
+      "style": "户外机能",
+      "styleTags": [
+        "户外",
+        "机能"
+      ],
+      "tags": [
+        "户外",
+        "城市步行",
+        "机能",
+        "山系",
+        "阔腿"
+      ],
+      "occasions": [
+        "户外"
+      ],
+      "description": "灰色硬壳冲锋衣配阔腿工装裤，按原文保留外套与裤装的功能风格；裤子颜色未注明。",
+      "source": {
+        "noteId": "6a990b9f000000002800381c",
+        "url": "https://www.xiaohongshu.com/explore/6a990b9f000000002800381c",
+        "title": "Ootd| 属于成熟男生不张扬的质感穿搭🚵‍♀️",
+        "author": "BongBong club",
+        "variant": "灰壳工装组合"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "灰色硬壳冲锋衣",
+          "color": "灰色",
+          "hex": "#8b8989",
+          "tags": [
+            "硬壳",
+            "冲锋衣"
+          ],
+          "id": "v1-25-m-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "阔腿工装裤",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "工装",
+            "阔腿"
+          ],
+          "id": "v1-25-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-26-f",
+      "audience": "female",
+      "title": "灰绿硬壳与橄榄绿阔腿裤",
+      "style": "轻山系",
+      "styleTags": [
+        "户外"
+      ],
+      "tags": [
+        "户外",
+        "徒步",
+        "低饱和",
+        "同色系",
+        "周末"
+      ],
+      "occasions": [
+        "户外",
+        "徒步",
+        "周末"
+      ],
+      "description": "灰绿硬壳配橄榄绿速干裤，用两种不同深度的绿色组成徒步搭配。",
+      "source": {
+        "noteId": "6a7d27cb0000000032022e45",
+        "url": "https://www.xiaohongshu.com/explore/6a7d27cb0000000032022e45",
+        "title": "Soft‑Gorpcore｜轻山系・城市户外风",
+        "author": "StyleDecode 风格解码",
+        "variant": "山野徒步版"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "灰绿色硬壳冲锋衣",
+          "color": "灰绿",
+          "hex": "#7d8679",
+          "tags": [
+            "冲锋衣",
+            "硬壳"
+          ],
+          "id": "v1-26-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "橄榄绿阔腿速干裤",
+          "color": "橄榄绿",
+          "hex": "#535f35",
+          "tags": [
+            "阔腿",
+            "速干",
+            "长裤"
+          ],
+          "id": "v1-26-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-27-m",
+      "audience": "male",
+      "title": "驼色针织配灰褐西裤",
+      "style": "老钱风",
+      "styleTags": [
+        "老钱",
+        "都市"
+      ],
+      "tags": [
+        "秋冬",
+        "都市",
+        "老钱风",
+        "大地色",
+        "针织西裤"
+      ],
+      "occasions": [],
+      "description": "选取原文图11/12提到的驼色针织与灰褐西裤，聚焦服装的暖调和深浅关系。",
+      "source": {
+        "noteId": "6a9b80ce000000002a025050",
+        "url": "https://www.xiaohongshu.com/explore/6a9b80ce000000002a025050",
+        "title": "跟秀场学穿搭配色｜Ralph Lauren26秋冬",
+        "author": "很会穿的Lee",
+        "variant": "图11/12"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "驼色针织上衣",
+          "color": "驼色",
+          "hex": "#b28e68",
+          "tags": [
+            "针织"
+          ],
+          "id": "v1-27-m-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "灰褕西裤",
+          "color": "灰褐",
+          "hex": "#8d7d73",
+          "tags": [
+            "西裤"
+          ],
+          "id": "v1-27-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-28-f",
+      "audience": "female",
+      "title": "亮橙冲锋衣与浅色裤",
+      "style": "亮色户外",
+      "styleTags": [
+        "户外"
+      ],
+      "tags": [
+        "户外",
+        "徒步",
+        "亮色",
+        "撞色",
+        "周末"
+      ],
+      "occasions": [
+        "户外",
+        "徒步",
+        "周末"
+      ],
+      "description": "让亮橙集中在冲锋衣，用浅色下装平衡大面积亮色。",
+      "source": {
+        "noteId": "6948b55e000000001e03531d",
+        "url": "https://www.xiaohongshu.com/explore/6948b55e000000001e03531d",
+        "title": "冬天的迪卡侬！已经是next level了！！",
+        "author": "郑临行",
+        "variant": "第一套"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "亮橙色冲锋衣",
+          "color": "亮橙",
+          "hex": "#ef631c",
+          "tags": [
+            "冲锋衣",
+            "亮色"
+          ],
+          "id": "v1-28-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "浅色长裤",
+          "color": "浅色（未注明色相）",
+          "hex": null,
+          "tags": [
+            "长裤"
+          ],
+          "id": "v1-28-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-29-m",
+      "audience": "male",
+      "title": "驼色西装与奶油白Polo",
+      "style": "意式老钱",
+      "styleTags": [
+        "老钱"
+      ],
+      "tags": [
+        "秋冬",
+        "日常",
+        "意式",
+        "老钱风",
+        "西装叠穿"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "驼色西装配奶油白Polo和深咖裤子，依据原文保留领口打开和明暗交替的搭法。",
+      "source": {
+        "noteId": "6af9300f000000002b028eb2",
+        "url": "https://www.xiaohongshu.com/explore/6af9300f000000002b028eb2",
+        "title": "男生穿搭指南｜6套意式老钱风的叠穿模版",
+        "author": "慢先生Luxe",
+        "variant": "①"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "驼色西装",
+          "color": "驼色",
+          "hex": "#b28e68",
+          "tags": [
+            "西装"
+          ],
+          "id": "v1-29-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "奶油白Polo",
+          "color": "奶油白",
+          "hex": "#eee3c9",
+          "tags": [
+            "Polo"
+          ],
+          "id": "v1-29-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "深咖裤子",
+          "color": "深咖",
+          "hex": "#543a2e",
+          "tags": [
+            "长裤"
+          ],
+          "id": "v1-29-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-30-f",
+      "audience": "female",
+      "title": "轻暖马甲与杏色打底",
+      "style": "轻运动休闲",
+      "styleTags": [
+        "通勤",
+        "休闲",
+        "运动"
+      ],
+      "tags": [
+        "运动",
+        "通勤",
+        "休闲",
+        "叠穿",
+        "周末"
+      ],
+      "occasions": [
+        "运动",
+        "通勤",
+        "周末"
+      ],
+      "description": "浅色羽绒马甲叠在杏色长袖外，再配运动裤。",
+      "source": {
+        "noteId": "6948b55e000000001e03531d",
+        "url": "https://www.xiaohongshu.com/explore/6948b55e000000001e03531d",
+        "title": "冬天的迪卡侬！已经是next level了！！",
+        "author": "郑临行",
+        "variant": "第二套"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "浅色羽绒马甲",
+          "color": "浅色（未注明色相）",
+          "hex": null,
+          "tags": [
+            "羽绒",
+            "马甲",
+            "无袖"
+          ],
+          "id": "v1-30-f-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "杏色长袖打底",
+          "color": "杏色",
+          "hex": "#e2c6a2",
+          "tags": [
+            "长袖",
+            "打底"
+          ],
+          "id": "v1-30-f-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "运动裤",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "运动",
+            "长裤"
+          ],
+          "id": "v1-30-f-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-31-m",
+      "audience": "male",
+      "title": "棕色猎装叠浅蓝衬衫",
+      "style": "意式叠穿",
+      "styleTags": [],
+      "tags": [
+        "秋冬",
+        "日常",
+        "意式",
+        "叠穿",
+        "猎装"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "原文为棕色麂皮猎装、开衫、浅蓝衬衫和米白裤子的三层上装组合。开衫色未注明。",
+      "source": {
+        "noteId": "6af9300f000000002b028eb2",
+        "url": "https://www.xiaohongshu.com/explore/6af9300f000000002b028eb2",
+        "title": "男生穿搭指南｜6套意式老钱风的叠穿模版",
+        "author": "慢先生Luxe",
+        "variant": "②"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "棕色麂皮猎装",
+          "color": "棕色",
+          "hex": "#81573e",
+          "tags": [
+            "麂皮",
+            "猎装"
+          ],
+          "id": "v1-31-m-outer-1"
+        },
+        {
+          "slot": "outer",
+          "name": "开衫中层",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "开衫",
+            "叠穿"
+          ],
+          "id": "v1-31-m-outer-2"
+        },
+        {
+          "slot": "top",
+          "name": "浅蓝衬衫",
+          "color": "浅蓝",
+          "hex": "#9cb4c5",
+          "tags": [
+            "衬衫"
+          ],
+          "id": "v1-31-m-top-3"
+        },
+        {
+          "slot": "bottom",
+          "name": "米白裤子",
+          "color": "米白",
+          "hex": "#e3dac2",
+          "tags": [
+            "长裤"
+          ],
+          "id": "v1-31-m-bottom-4"
+        }
+      ]
+    },
+    {
+      "id": "v1-32-f",
+      "audience": "female",
+      "title": "冲锋衣与军绿伞兵裤",
+      "style": "中性户外工装",
+      "styleTags": [
+        "工装",
+        "休闲",
+        "户外",
+        "中性"
+      ],
+      "tags": [
+        "户外",
+        "休闲",
+        "工装",
+        "旅行",
+        "中性"
+      ],
+      "occasions": [
+        "户外",
+        "旅行"
+      ],
+      "description": "冲锋衣搭军绿伞兵裤，单品保留工装和户外的轮廓。",
+      "source": {
+        "noteId": "6a65df9c000000000401cb8c",
+        "url": "https://www.xiaohongshu.com/explore/6a65df9c000000000401cb8c",
+        "title": "辛芷蕾新疆穿搭，期待姐姐的新综艺啊",
+        "author": "私服Style",
+        "variant": "冲锋衣搭配"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "冲锋衣",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "冲锋衣",
+            "功能性"
+          ],
+          "id": "v1-32-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "军绿色伞兵裤",
+          "color": "军绿",
+          "hex": "#515a3e",
+          "tags": [
+            "伞兵裤",
+            "工装"
+          ],
+          "id": "v1-32-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-33-m",
+      "audience": "male",
+      "title": "V领针织与羊毛西裤",
+      "style": "简约轻熟",
+      "styleTags": [
+        "简约",
+        "轻熟"
+      ],
+      "tags": [
+        "秋冬",
+        "日常",
+        "轻熟",
+        "针织",
+        "西裤"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "选取原文第二套V领针织与羊毛西裤组合，材料名称来自正文，颜色没有提供。",
+      "source": {
+        "noteId": "69454c0c000000001e02241c",
+        "url": "https://www.xiaohongshu.com/explore/69454c0c000000001e02241c",
+        "title": "OOTD｜35岁男生的四季穿搭👔",
+        "author": "小小小小小李sir",
+        "variant": "Look2"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "美利奴V领针织衫",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "V领",
+            "针织"
+          ],
+          "id": "v1-33-m-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "羊毛西裤",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "西裤"
+          ],
+          "id": "v1-33-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-34-f",
+      "audience": "female",
+      "title": "背心与长牛仔裤",
+      "style": "轻便旅行",
+      "styleTags": [
+        "简约",
+        "休闲"
+      ],
+      "tags": [
+        "出街",
+        "休闲",
+        "旅行",
+        "简约",
+        "初秋"
+      ],
+      "occasions": [
+        "出街",
+        "旅行"
+      ],
+      "description": "用背心加长牛仔裤组成两件套，作为初秋旅行的轻便灵感。",
+      "source": {
+        "noteId": "6a65df9c000000000401cb8c",
+        "url": "https://www.xiaohongshu.com/explore/6a65df9c000000000401cb8c",
+        "title": "辛芷蕾新疆穿搭，期待姐姐的新综艺啊",
+        "author": "私服Style",
+        "variant": "背心搭配"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "无袖背心",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "无袖",
+            "背心"
+          ],
+          "id": "v1-34-f-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "牛仔长裤",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "牛仔",
+            "长裤"
+          ],
+          "id": "v1-34-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-35-m",
+      "audience": "male",
+      "title": "橄榄马甲配咖色微喇裤",
+      "style": "学院",
+      "styleTags": [
+        "学院",
+        "日系"
+      ],
+      "tags": [
+        "日常",
+        "日系",
+        "学院",
+        "知识分子风",
+        "马甲叠穿"
+      ],
+      "occasions": [
+        "日常"
+      ],
+      "description": "沿用原文Japanese Ivy公式中的白衬衫、橄榄绿针织马甲与咖色微喇裤，突出马甲层和裤型。",
+      "source": {
+        "noteId": "6a7bd87500000000220112b5",
+        "url": "https://www.xiaohongshu.com/explore/6a7bd87500000000220112b5",
+        "title": "读懂 Intellectual Aesthetic",
+        "author": "StyleDecode 风格解码",
+        "variant": "一·复古分支"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "橄榄绿针织马甲",
+          "color": "橄榄绿",
+          "hex": "#535f35",
+          "tags": [
+            "针织",
+            "马甲"
+          ],
+          "id": "v1-35-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "白衬衫",
+          "color": "白色",
+          "hex": "#f0ede5",
+          "tags": [
+            "衬衫"
+          ],
+          "id": "v1-35-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "咖色微喇长裤",
+          "color": "咖色",
+          "hex": "#785a48",
+          "tags": [
+            "微喇"
+          ],
+          "id": "v1-35-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-36-f",
+      "audience": "female",
+      "title": "香槟提花马甲与褶皱长裙",
+      "style": "精致新中式",
+      "styleTags": [
+        "通勤",
+        "新中式"
+      ],
+      "tags": [
+        "新中式",
+        "轻聚会",
+        "约会",
+        "通勤",
+        "褶皱"
+      ],
+      "occasions": [
+        "轻聚会",
+        "约会",
+        "通勤"
+      ],
+      "description": "香槟色提花马甲搭配高腰大摆半裙，细节集中在提花和裙褶。",
+      "source": {
+        "noteId": "6ae6d22c000000001e017ea4",
+        "url": "https://www.xiaohongshu.com/explore/6ae6d22c000000001e017ea4",
+        "title": "秋冬松弛老钱风｜新中式马甲穿搭减龄不厚重",
+        "author": "雅莹雷雷",
+        "variant": ""
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "香槟提花毛绒马甲",
+          "color": "香槟",
+          "hex": "#dac39e",
+          "tags": [
+            "提花",
+            "毛绒",
+            "马甲",
+            "宽松"
+          ],
+          "id": "v1-36-f-outer-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "高腰褶皱大摆半裙",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "半裙",
+            "长裙",
+            "高腰",
+            "褶皱"
+          ],
+          "id": "v1-36-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-37-m",
+      "audience": "male",
+      "title": "黑白立领夹克配微喇牛仔",
+      "style": "复古街头",
+      "styleTags": [
+        "复古",
+        "街头"
+      ],
+      "tags": [
+        "春夏",
+        "出街",
+        "街头",
+        "复古",
+        "黑白撞色"
+      ],
+      "occasions": [
+        "出街"
+      ],
+      "description": "白黑撞色立领夹克配黑底白十字T和深蓝微喇牛仔，保留原文明确描述的图案与裤型。",
+      "source": {
+        "noteId": "69d66551000000002102e60e",
+        "url": "https://www.xiaohongshu.com/explore/69d66551000000002102e60e",
+        "title": "拳皇DNA炸了！草薙京风日常穿搭",
+        "author": "可惜风太温柔",
+        "variant": "正文组合"
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "白黑撞色立领夹克",
+          "color": "白黑撞色",
+          "hex": "#e7e3dc",
+          "tags": [
+            "立领",
+            "撞色",
+            "夹克"
+          ],
+          "id": "v1-37-m-outer-1"
+        },
+        {
+          "slot": "top",
+          "name": "黑底白十字T恤",
+          "color": "黑底白图案",
+          "hex": "#252529",
+          "tags": [
+            "十字图案",
+            "T恤"
+          ],
+          "id": "v1-37-m-top-2"
+        },
+        {
+          "slot": "bottom",
+          "name": "深蓝微喇牛仔裤",
+          "color": "深蓝",
+          "hex": "#273850",
+          "tags": [
+            "微喇",
+            "牛仔"
+          ],
+          "id": "v1-37-m-bottom-3"
+        }
+      ]
+    },
+    {
+      "id": "v1-38-f",
+      "audience": "female",
+      "title": "焦糖针织与垂感半裙",
+      "style": "同色针织",
+      "styleTags": [
+        "通勤",
+        "新中式"
+      ],
+      "tags": [
+        "新中式",
+        "美拉德",
+        "同色系",
+        "约会",
+        "通勤"
+      ],
+      "occasions": [
+        "约会",
+        "通勤"
+      ],
+      "description": "焦糖棕针织套装用不对称上衣和垂感半裙做变化。",
+      "source": {
+        "noteId": "6af5849e000000002b027160",
+        "url": "https://www.xiaohongshu.com/explore/6af5849e000000002b027160",
+        "title": "新中式｜秋冬高级感穿搭🍂",
+        "author": "毋姓-新中式",
+        "variant": ""
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "不对称褶皱针织上衣",
+          "color": "焦糖棕",
+          "hex": "#99613d",
+          "tags": [
+            "针织",
+            "褶皱",
+            "不对称"
+          ],
+          "id": "v1-38-f-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "垂感针织半裙",
+          "color": "焦糖棕",
+          "hex": "#99613d",
+          "tags": [
+            "针织",
+            "半裙",
+            "垂感"
+          ],
+          "id": "v1-38-f-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-39-m",
+      "audience": "male",
+      "title": "黑T与米白裤的明暗对照",
+      "style": "美式休闲",
+      "styleTags": [
+        "休闲",
+        "美式"
+      ],
+      "tags": [
+        "日常",
+        "出街",
+        "美式",
+        "休闲",
+        "基础款",
+        "深上浅下"
+      ],
+      "occasions": [
+        "日常",
+        "出街"
+      ],
+      "description": "使用原文明确推荐的黑T与米白裤组合，衣物颜色简单，重点在上下身明暗差。",
+      "source": {
+        "noteId": "6ab4ef8e0000000001009253",
+        "url": "https://www.xiaohongshu.com/explore/6ab4ef8e0000000001009253",
+        "title": "除了演戏，穿搭依旧在线的欧美男星们",
+        "author": "Pitt Brad",
+        "variant": "③·黑T米白裤"
+      },
+      "items": [
+        {
+          "slot": "top",
+          "name": "黑T恤",
+          "color": "黑色",
+          "hex": "#262628",
+          "tags": [
+            "T恤",
+            "基础款"
+          ],
+          "id": "v1-39-m-top-1"
+        },
+        {
+          "slot": "bottom",
+          "name": "米白裤",
+          "color": "米白",
+          "hex": "#e3dac2",
+          "tags": [
+            "长裤"
+          ],
+          "id": "v1-39-m-bottom-2"
+        }
+      ]
+    },
+    {
+      "id": "v1-40-f",
+      "audience": "female",
+      "title": "流苏斗篷叠花边长裙",
+      "style": "复古甜系",
+      "styleTags": [
+        "复古",
+        "甜妹"
+      ],
+      "tags": [
+        "复古",
+        "甜妹",
+        "棕色系",
+        "约会",
+        "叠穿"
+      ],
+      "occasions": [
+        "约会"
+      ],
+      "description": "用流苏斗篷搭配花边长裙，参考原笔记的棕色系叠穿。",
+      "source": {
+        "noteId": "6ac9d79d000000001b01ef8f",
+        "url": "https://www.xiaohongshu.com/explore/6ac9d79d000000001b01ef8f",
+        "title": "🍂棕色系叠穿好有秋日氛围感！",
+        "author": "夹心小柴",
+        "variant": ""
+      },
+      "items": [
+        {
+          "slot": "outer",
+          "name": "流苏斗篷",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "斗篷",
+            "流苏"
+          ],
+          "id": "v1-40-f-outer-1"
+        },
+        {
+          "slot": "dress",
+          "name": "花边长裙",
+          "color": "未注明",
+          "hex": null,
+          "tags": [
+            "长裙",
+            "花边"
+          ],
+          "id": "v1-40-f-dress-2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>衣序 · 试衣间</title>
+<style>
+:root {
+  --paper:#ffffff; --ink:#292622; --muted:#69635e;
+  --line:#d8d3ca; --pale:#efede8; --accent:#533b46;
+  font-family:"Instrument Sans","Microsoft YaHei","PingFang SC",sans-serif;
+  font-size:15px; line-height:1.5; color:var(--ink); background:var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0}
+button {font:inherit; color:inherit; cursor:pointer}
+button:disabled {cursor:default; opacity:.45}
+button:focus-visible {outline:3px solid #8c5270; outline-offset:3px}
+.page {width:min(1110px,calc(100% - 88px)); margin:auto}
+header {display:flex; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid var(--line)}
+.brand {font:600 25px/1.2 "STZhongsong","Songti SC",SimSun,serif; letter-spacing:.12em}
+.divider {display:block; height:18px; width:1px; background:var(--line)}
+h1 {margin:0; font-size:15px; font-weight:500; letter-spacing:.08em}
+main {display:grid; grid-template-columns:minmax(310px,1.12fr) minmax(310px,.88fr); gap:clamp(28px,5vw,76px); align-items:start; padding:24px 0 42px}
+figure {margin:0}
+.photograph {background:#fff; max-width:100%; width:min(100%,calc((100svh - 104px) * .5625),440px); margin-inline:auto}
+canvas {display:block; width:100%; height:auto; aspect-ratio:9/16; background:#fff}
+.viewer {align-self:start; position:sticky; top:14px; background:#fff}
+.controls {padding:clamp(0px,1.5vw,22px) 0 8px}
+h2 {font-size:clamp(27px,3vw,38px); font-weight:500; line-height:1.25; margin:0 0 18px; letter-spacing:-.06em}
+.current {display:grid; grid-template-columns:2.7em 1fr; row-gap:4px; font-size:14px; margin:0 0 20px}
+.current dt {color:var(--muted)}
+.current dd {margin:0; overflow-wrap:anywhere}
+.actions {display:flex; flex-wrap:wrap; gap:9px}
+.primary,.secondary {border-radius:4px; font-size:14px; min-height:39px; padding:7px 15px}
+.primary {color:white; background:var(--accent); border:1px solid var(--accent)}
+.secondary {background:transparent; border:1px solid #b4aaa8}
+.actions button:not(:disabled):hover {filter:brightness(.92)}
+.closet {margin-top:26px; border-top:1px solid var(--line); padding-top:16px}
+.toolbar {display:flex; gap:12px; align-items:center; justify-content:space-between; margin-bottom:12px}
+.slots {display:inline-flex; gap:1px; background:#e8e4dd; border-radius:5px; padding:3px}
+.slots button {background:transparent; border:0; border-radius:3px; padding:6px 16px; font-size:14px}
+.slots [aria-pressed=true] {background:white; box-shadow:0 1px 4px #42352f18; font-weight:600}
+.text-button {border:0; background:transparent; padding:7px 2px; color:var(--muted); font-size:13px; text-decoration:underline; text-underline-offset:4px}
+.garments {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px 10px}
+.garment {display:block; min-width:0; text-align:left; border:0; padding:0; background:transparent}
+.plate {position:relative; display:flex; align-items:center; justify-content:center; aspect-ratio:1.07; background:var(--pale); border-radius:3px; border:1px solid transparent; overflow:hidden}
+.garment[aria-pressed=true] .plate {border:2px solid var(--accent)}
+.garment[aria-pressed=true] .plate::after {content:"✓"; display:grid; place-items:center; position:absolute; right:4px; bottom:4px; background:var(--accent); color:white; width:18px; height:18px; border-radius:50%; font:600 12px/1 sans-serif}
+.garment:hover .plate {background:#e6e3dc}
+.plate img {width:89%; height:89%; object-fit:contain}
+.item-name {display:block; padding-top:6px; font-size:14px; line-height:1.4; overflow-wrap:anywhere}
+.saved {margin-top:22px; border-top:1px solid var(--line); padding-top:13px}
+.saved h3 {margin:0 0 6px; font-size:15px; font-weight:600}
+.saved-list {display:flex; flex-direction:column; gap:1px}
+.saved-list button {border:0; background:transparent; padding:8px 4px; font-size:14px; text-align:left; display:flex; align-items:center; gap:8px; justify-content:space-between}
+.saved-list button:hover {background:var(--pale)}
+.saved-list button small {color:var(--muted); white-space:nowrap}
+.local-import {margin-top:17px; border-top:1px solid var(--line); font-size:14px}
+.local-import summary {width:fit-content; padding:11px 2px; cursor:pointer; color:var(--accent); font-weight:600}
+.local-import form {display:grid; grid-template-columns:minmax(0,1fr) 6em; gap:9px 12px; padding:0 2px 12px}
+.local-import label {display:grid; gap:4px; min-width:0; font-size:13px}
+.local-import p,.file-label,.import-submit {grid-column:1/-1; margin:0}
+.local-import .hint {color:var(--muted); font-size:13px}
+.local-import input,.local-import select {width:100%; min-width:0; min-height:36px; font:inherit; color:inherit; border:1px solid var(--line); background:white; border-radius:3px; padding:6px 7px}
+.local-import input[type=file] {padding:4px; font-size:13px}
+.local-import input::file-selector-button {font:inherit; padding:3px 8px; margin-right:8px; border:0; border-radius:2px; background:var(--pale); color:var(--ink); cursor:pointer}
+.import-submit button {font-size:13px; min-height:33px; padding:5px 11px}
+.photo-import form {grid-template-columns:repeat(2,minmax(0,1fr))}
+.photo-pair,.photo-options,.photo-buttons {grid-column:1/-1}
+.photo-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.photo-pair figure {min-width:0}
+.photo-well {height:150px;display:grid;place-items:center;background:var(--pale);border-radius:3px;overflow:hidden}
+#photoPreview,#photoResult {display:block;width:auto;height:auto;max-width:100%;max-height:150px;aspect-ratio:auto}
+#photoPreview {background:transparent;cursor:crosshair}
+.photo-pair figcaption {color:var(--muted);margin-top:3px;font-size:12px}
+.photo-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+.photo-color {display:flex;gap:5px}
+.photo-color input[type=color] {flex:0 0 38px;height:36px;padding:2px}
+.photo-buttons {display:flex;flex-wrap:wrap;gap:8px}
+.photo-buttons button {min-height:36px;font-size:13px}
+.status {font-size:13px; color:var(--muted); margin:0}
+.status:not(:empty) {margin-top:8px}
+[hidden] {display:none!important}
+@media(max-width:790px) {
+ .page{width:calc(100% - 36px)}
+ main{gap:24px; grid-template-columns:minmax(285px,1fr) minmax(278px,.9fr)}
+ .garments{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px) {
+ .page{width:100%}
+ header{padding:10px 18px;gap:12px}
+ .brand{font-size:22px}
+ main{display:block; padding:0 0 30px}
+ .viewer{position:static; padding:10px 0 0}
+ .photograph{width:min(100%,max(180px,calc((100svh - 246px) * .5625)),405px)}
+ .controls{display:flex;flex-direction:column;padding:10px 18px 0}
+ h2{font-size:27px; margin-bottom:12px}
+ .current{margin-bottom:13px}
+ .garments{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .closet{order:-1;margin:0 0 20px;padding-top:9px}
+ .plate{aspect-ratio:1.6}
+}
+@media(max-width:350px) {.garments{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.look-picker{margin:0 0 14px}.look-picker h3{font-size:14px;margin:0 0 7px}
+.look-buttons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+.look-buttons button{padding:5px 0;min-height:34px;background:transparent;border:1px solid var(--line);border-radius:5px;color:inherit;font:inherit;font-size:13px;cursor:pointer}
+.look-buttons button[aria-pressed=true]{color:white;background:#292b27;border-color:#292b27}
+.evidence{margin:0 0 12px;font-size:13px;line-height:1.55}.evidence summary{cursor:pointer}.evidence p{margin:7px 0}
+.pose-control{margin:0 0 12px;display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}.pose-control select{padding:6px 9px;color:var(--ink);background:white;border:1px solid var(--line);border-radius:4px}
+#catalogDetails{margin:0 0 14px}#catalogFilePreview{max-width:180px;max-height:140px;width:auto;height:auto;grid-column:1/-1}
+#originalLookDialog{padding:10px;border:1px solid var(--line);border-radius:5px;background:white;max-width:94vw;max-height:94vh}
+#originalLookDialog::backdrop{background:#23231ee0}#originalLookPhoto,#masterLookPhoto{display:block;max-width:86vw;max-height:69vh;width:auto;height:auto;margin:auto}
+#masterLookPhoto{background:#f2f0eb}#originalLookDialog details{margin-top:8px}#originalLookDialog summary{cursor:pointer}
+#originalLookDialog form{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 8px}
+</style>
+<body><div class="page">
+<header><span class="brand">衣序</span><span class="divider" aria-hidden="true"></span><h1>试衣间</h1></header>
+<main>
+  <figure class="viewer" aria-label="全身试穿预览"><div class="photograph"><canvas id="stage" width="1080" height="1920" role="img" aria-label="人台全身预览">人台全身预览</canvas></div></figure>
+  <section class="controls" aria-label="试衣操作">
+    <h2>当前搭配</h2>
+    <label class="pose-control">固定人台<select id="posePicker" aria-label="固定人台" disabled><option value="F06-front-white-v1">F06 · 象牙交叉站姿</option></select></label>
+    <p id="poseNote" class="status" role="status"></p>
+    <dl class="current"><dt>上装</dt><dd id="topName">—</dd><dt>下装</dt><dd id="bottomName">—</dd></dl>
+    <button class="text-button" id="originalLookButton" type="button" hidden>查看 02 独立单品</button>
+    <details class="evidence" id="eightEvidence" hidden><summary>查看款式依据</summary><div id="evidenceNotes"></div></details>
+    <div class="actions"><button class="primary" id="saveLook" type="button" disabled>保存搭配</button><button class="secondary" id="clearLook" type="button" disabled>清空穿搭</button></div>
+    <p class="status" id="feedback" role="status" aria-live="polite"></p>
+    <div class="closet">
+      <nav class="look-picker" id="eightLookPicker" aria-label="八套测试搭配" hidden><h3>八套试穿</h3><div class="look-buttons" id="eightLookButtons"></div></nav>
+      <details class="local-import photo-import" id="catalogDetails" hidden><summary>照片入库 · 高清单品</summary>
+        <form id="catalogForm">
+          <label class="file-label">选择服装照片<input id="catalogFile" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <img id="catalogFilePreview" hidden alt="待入库照片" title="点击可见衣料取主色">
+          <label>分类<select id="catalogSlot"><option value="top">上装</option><option value="bottom">下装</option></select></label>
+          <label>版型<select id="catalogFamily" required></select></label>
+          <label>名称<input id="catalogName" maxlength="60" placeholder="默认使用版型名称"></label><label>主色（可点衣料取色）<input id="catalogColor" type="color" value="#777777"></label>
+          <label>材质<select id="catalogMaterial"></select></label><label>图案<select id="catalogPattern"></select></label><label>长度<select id="catalogLength"></select></label><label>松紧<select id="catalogFit"></select></label><label>门襟<select id="catalogClosure"></select></label>
+          <label>判定<select id="catalogStatus"><option value="review">局部待确认</option><option value="confirmed">已核对可见特征</option></select></label>
+          <p class="hint" id="catalogAIHint" hidden></p>
+          <div class="photo-buttons"><button class="secondary" id="catalogAI" type="button" hidden>识别照片</button><button class="primary" type="submit" id="catalogSave">入库并试穿</button></div>
+          <p role="status" id="catalogMessage" class="status"></p>
+        </form>
+      </details>
+      <div class="toolbar"><div class="slots" role="group" aria-label="服装分类"><button type="button" data-slot="top" aria-pressed="true">上装</button><button type="button" data-slot="bottom" aria-pressed="false">下装</button></div><button class="text-button" type="button" id="removeSlot" disabled>脱下上装</button></div>
+      <div class="garments" id="garments" role="group" aria-label="上装单品"></div>
+      <details class="local-import photo-import" id="photoDetails" hidden><summary>旧版离线模板</summary>
+        <form id="photoForm">
+          <p class="hint">选择单件衣服的照片，确认版型、颜色和门襟。成品使用固定模板，照片中的花纹和装饰会简化。</p>
+          <label class="file-label">服装照片<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" required></label>
+          <div class="photo-pair" id="photoPair" hidden>
+            <figure><div class="photo-well"><canvas id="photoPreview" role="img" aria-label="照片预览，可点击衣身取色"></canvas></div><figcaption>原照片 · 点衣身取色</figcaption></figure>
+            <figure id="photoResultGroup" hidden><div class="photo-well"><img id="photoResult" alt="确认属性生成的近似单品"></div><figcaption>近似款预览</figcaption></figure>
+          </div>
+          <div class="photo-options" id="photoOptions" hidden>
+            <label>版型<select id="photoVariant" required><option value="">请选择版型</option></select></label>
+            <label>门襟<select id="photoClosure"><option value="unknown">看不清</option><option value="buttons">纽扣</option><option value="zip">拉链</option><option value="none">无外露门襟</option></select></label>
+            <div><label for="photoHex">主色</label><div class="photo-color"><input id="photoColor" type="color" aria-label="选择服装主色"><input id="photoHex" type="text" maxlength="7" spellcheck="false" aria-label="十六进制色号"></div></div>
+            <label>单品名称<input id="photoName" type="text" maxlength="56" placeholder="默认使用版型名称"></label>
+            <p class="hint" id="photoColorNote"></p>
+            <p class="hint" id="photoClosureNote" hidden>这款半裙支持无外露门襟或看不清，外露扣与拉链暂无法表现。</p>
+          </div>
+          <div class="photo-buttons">
+            <button class="secondary" id="photoAI" type="button" hidden disabled>本机 AI 识别</button>
+            <button class="primary" id="photoSave" type="submit" disabled>确认近似款并入库</button>
+          </div>
+          <p class="hint" id="photoAIHint" role="status" hidden></p>
+          <p class="status" id="photoStatus" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+      <details class="local-import" id="importDetails"><summary>导入单品</summary>
+        <form id="importForm">
+          <p class="hint">选择已对齐 F06 的 1080 × 1920 或 405 × 720 透明 PNG，单品存入本机浏览器。</p>
+          <label class="file-label">服装图层<input id="importFile" type="file" accept="image/png,.png" required></label>
+          <label>单品名称<input id="importName" type="text" maxlength="64" placeholder="默认使用文件名"></label>
+          <label>分类<select id="importSlot"><option value="top">上装</option><option value="bottom">下装</option></select></label>
+          <div class="import-submit"><button class="secondary" id="importItem" type="submit" disabled>入库并试穿</button></div>
+          <p class="status" id="importFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+    </div>
+    <section class="saved" id="savedSection" hidden><h3>已存搭配</h3><div class="saved-list" id="savedList"></div></section>
+  </section>
+</main></div>
+<dialog id="originalLookDialog" aria-labelledby="originalLookTitle"><form method="dialog"><strong id="originalLookTitle">02 外套 · 独立透明单品</strong><button class="secondary" value="close">关闭</button></form><img id="masterLookPhoto" alt="02 米色披片外套的独立透明母版"><details id="priorComparison"><summary>上一次上身对照</summary><img id="originalLookPhoto" alt="上一轮直接生成的上身照片"></details></dialog>
+<script type="application/json" id="fittingData">__FITTING_ASSET_DATA__</script>
+<script>/*__PHOTO_LAYER_JS__*/</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('fittingData').textContent);
+const slotName={top:'上装',bottom:'下装'};
+const items=[...data.items];
+const byId=new Map(items.map(item=>[item.id,item]));
+const stateKey='yixu.fixed-fitting.v1:'+data.template;
+const stage=document.getElementById('stage');
+const ctx=stage.getContext('2d',{willReadFrequently:true});
+const byDom=id=>document.getElementById(id);
+const images=new Map();
+const thumbs=new Map();
+const layer=document.createElement('canvas');
+layer.width=stage.width;layer.height=stage.height;
+const layerCtx=layer.getContext('2d',{willReadFrequently:true});
+let base,arms,hands,ready=false,slot='top';
+let poseId=data.template, male=null;
+const parallelImages=new Map(), warped=new Map(), fixedLayers=new Map();
+const firstLook=data.eightLooks?.find(e=>e.id==='02')??data.eightLooks?.[0];
+let current={top:firstLook?.top??items.find(i=>i.slot==='top')?.id??null,bottom:firstLook?.bottom??items.find(i=>i.slot==='bottom')?.id??null};
+let saved=[];
+let closetDB=null;
+const customKey=stateKey+'.garment.';
+function sanitized(value) {
+  const result={top:null,bottom:null};
+  for(const s of ['top','bottom']) if(byId.get(value?.[s])?.slot===s) result[s]=value[s];
+  return result;
+}
+function restoreState() {
+  try {
+    const prior=JSON.parse(localStorage.getItem(stateKey)||'null');
+    if(prior?.current) current=sanitized(prior.current);
+    if(male && prior?.poseId===male.id)poseId=male.id;
+    if(Array.isArray(prior?.saved)) saved=prior.saved.map(sanitized).filter(s=>s.top!=null||s.bottom!=null);
+  } catch {}
+}
+function persist() {
+  try {localStorage.setItem(stateKey,JSON.stringify({current,saved,poseId}));return true}
+  catch {return false}
+}
+function announce(value) {byDom('feedback').textContent=value}
+function loadImage(src) {
+  return new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=()=>reject(Error('无法读取图像'));image.src=src});
+}
+async function posePlate(src) {
+  const image=await loadImage(src);
+  const plate=document.createElement('canvas');plate.width=stage.width;plate.height=stage.height;
+  const g=plate.getContext('2d',{willReadFrequently:true});
+  g.drawImage(image,0,0,plate.width,plate.height);return plate;
+}
+function readDataURL(blob) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(Error('无法读取这个文件，请重新选择。'));
+    reader.readAsDataURL(blob);
+  });
+}
+function openCloset() {
+  return new Promise(resolve=>{
+    let request;
+    try {request=indexedDB.open(customKey,1)} catch {resolve(null);return}
+    let blocked=false;
+    request.onupgradeneeded=()=>request.result.createObjectStore('garments',{keyPath:'id'});
+    request.onblocked=()=>{blocked=true;resolve(null)};
+    request.onerror=()=>resolve(null);
+    request.onsuccess=()=>{
+      const db=request.result;
+      if(blocked){db.close();return}
+      db.onversionchange=()=>{db.close();closetDB=null};
+      resolve(db);
+    };
+  });
+}
+function transact(mode,action) {
+  return new Promise((resolve,reject)=>{
+    const tx=closetDB.transaction('garments',mode);
+    const request=action(tx.objectStore('garments'));
+    tx.oncomplete=()=>resolve(request.result);
+    tx.onabort=()=>reject(tx.error);
+    tx.onerror=()=>reject(tx.error);
+  });
+}
+function addCustom(record,src,image,thumb) {
+  const item={id:record.id,name:record.name,slot:record.slot,src};
+  if(record.approximation) item.approximation=record.approximation;
+  if(record.fingerLayer===false) item.fingerLayer=false;
+  items.push(item);byId.set(item.id,item);
+  images.set(item.id,image);thumbs.set(item.id,thumb??generateThumb(item,image));
+}
+async function restoreCloset() {
+  closetDB=await openCloset();
+  let records=[],failed=false;
+  if(closetDB) {
+    try {records=await transact('readonly',store=>store.getAll())}
+    catch {failed=true}
+  }
+  try {
+    for(let index=0;index<localStorage.length;index++) {
+      const key=localStorage.key(index);
+      if(key?.startsWith(customKey)) records.push(JSON.parse(localStorage.getItem(key)));
+    }
+  } catch { /* A browser may allow IndexedDB while blocking localStorage. */ }
+  records.sort((a,b)=>(a?.created??0)-(b?.created??0));
+  for(const record of records) {
+    if(!record||!slotName[record.slot]||byId.has(record.id)) continue;
+    try {
+      const src=record.blob?await readDataURL(record.blob):record.src;
+      const image=await loadImage(src);
+      addCustom(record,src,image);
+    } catch {failed=true}
+  }
+  if(failed) announce('部分本机单品未能读取。');
+}
+async function storeCustom(record,src) {
+  if(closetDB) {
+    try {await transact('readwrite',store=>store.put(record));return} catch {}
+  }
+  const {blob,...meta}=record;
+  try {localStorage.setItem(customKey+record.id,JSON.stringify({...meta,src}))}
+  catch {throw Error('未能入库。本机存储不可用或空间已满，请在允许本地存储的浏览器中重试。')}
+}
+async function readLayer(file) {
+  const header=new Uint8Array(await file.slice(0,24).arrayBuffer());
+  const signature=[137,80,78,71,13,10,26,10];
+  if(header.length<24||!signature.every((byte,index)=>header[index]===byte)) {
+    throw Error('请选择 PNG 文件。');
+  }
+  const view=new DataView(header.buffer);
+  const w=view.getUint32(16),h=view.getUint32(20);
+  if(!(w===405&&h===720)&&!(w===1080&&h===1920)) {
+    throw Error('尺寸不符。图层须为 405 × 720 或 1080 × 1920，并与 F06 对齐。');
+  }
+  const bytes=await file.arrayBuffer();
+  const chunks=new DataView(bytes);
+  for(let at=8;at+12<=bytes.byteLength;at+=12+chunks.getUint32(at)) {
+    // The PNG animation-control chunk is named acTL.
+    if(chunks.getUint32(at+4)===0x6163544c) throw Error('请选择静态 PNG 图层。');
+  }
+  const blob=file.slice(0,file.size,'image/png');
+  const src=await readDataURL(blob);
+  const image=await loadImage(src);
+  if(image.naturalWidth!==w||image.naturalHeight!==h) throw Error('图层尺寸异常。');
+  const check=document.createElement('canvas');check.width=w;check.height=h;
+  const g=check.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0);
+  const pixels=g.getImageData(0,0,w,h).data;
+  let clear=false,visible=false;
+  for(let n=3;n<pixels.length&&!(clear&&visible);n+=4) {
+    if(pixels[n]===0) clear=true;else visible=true;
+  }
+  if(!visible) throw Error('图层完全透明，请导出含有服装的 PNG。');
+  if(!clear) throw Error('图片没有透明背景。请先将服装对齐人台，导出透明 PNG 图层。');
+  return {blob,bytes,src,image};
+}
+function generateThumb(item,image) {
+  if(item.thumb) return item.thumb;
+  const small=document.createElement('canvas');small.width=405;small.height=720;
+  const g=small.getContext('2d',{willReadFrequently:true});g.drawImage(image,0,0,small.width,small.height);
+  const p=g.getImageData(0,0,small.width,small.height).data;
+  let left=small.width,top=small.height,right=-1,bottom=-1;
+  for(let y=0;y<small.height;y++) for(let x=0;x<small.width;x++) {
+    if(p[(y*small.width+x)*4+3]<22) continue;
+    left=Math.min(left,x);right=Math.max(right,x);top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  if(right<left) return item.src;
+  const thumb=document.createElement('canvas');thumb.width=192;thumb.height=192;
+  const w=right-left+1,h=bottom-top+1,scale=Math.min(184/w,184/h);
+  thumb.getContext('2d',{willReadFrequently:true}).drawImage(small,left,top,w,h,(192-w*scale)/2,(192-h*scale)/2,w*scale,h*scale);
+  return thumb.toDataURL('image/png');
+}
+function title(look) {return [look.top,look.bottom].filter(id=>id!=null).map(id=>byId.get(id).name).join(' ＋ ')}
+function notRegistered(id) {
+  if(!id||poseId===data.template)return false;
+  const item=byId.get(id);
+  return !item.family||(item.family==='wide-pants'&&!parallelImages.has(id));
+}
+function posedItem(id) {
+  if(!id||notRegistered(id))return null;
+  if(poseId===data.template){
+    if(!fixedLayers.has(id)){
+      const img=images.get(id),plate=document.createElement('canvas');
+      plate.width=stage.width;plate.height=stage.height;
+      const g=plate.getContext('2d',{willReadFrequently:true});g.drawImage(img,0,0,plate.width,plate.height);
+      fixedLayers.set(id,plate);
+    }
+    return fixedLayers.get(id);
+  }
+  if(warped.has(id))return warped.get(id);
+  const src=parallelImages.get(id)||images.get(id), rows=male.rows;
+  const target=document.createElement('canvas');target.width=stage.width;target.height=stage.height;
+  const g=target.getContext('2d'),sx=target.width/405,sy=target.height/720;
+  // Inverse vertical registration, one native output row at a time. Horizontal
+  // alignment preserves handedness and depth order using the M03 forearm masks.
+  for(let band=1;band<rows.length;band++){
+    const a=rows[band-1],b=rows[band],dh=b[1]-a[1];
+    const step=(b[0]-a[0])/dh*src.naturalHeight/target.height;
+    for(let y=Math.round(a[1]*sy);y<Math.round(b[1]*sy);y++){
+      const t=((y+.5)/sy-a[1])/dh;
+      const v=(a[0]+(b[0]-a[0])*t)*src.naturalHeight/720-step/2;
+      const widthRatio=a[4]+(b[4]-a[4])*t;
+      const sourceCenter=a[2]+(b[2]-a[2])*t, center=a[3]+(b[3]-a[3])*t;
+      g.drawImage(src,0,v,src.naturalWidth,step,(center-sourceCenter*widthRatio)*sx,y,target.width*widthRatio,1);
+    }
+  }
+  if(warped.size>=4)warped.delete(warped.keys().next().value);
+  warped.set(id,target);return target;
+}
+function draw(context,topId,bottomId) {
+  const w=context.canvas.width,h=context.canvas.height;
+  const person=poseId===data.template?{base,arms,hands}:male;
+  const top=posedItem(topId),bottom=posedItem(bottomId);
+  context.clearRect(0,0,w,h);
+  context.drawImage(person.base,0,0,w,h);
+  if(bottom) {
+    context.drawImage(bottom,0,0,w,h);
+    if(person.arms) {
+      layerCtx.clearRect(0,0,w,h);
+      layerCtx.drawImage(bottom,0,0,w,h);
+      layerCtx.globalCompositeOperation='source-in';layerCtx.drawImage(person.arms,0,0,w,h);
+      layerCtx.globalCompositeOperation='source-over';context.drawImage(layer,0,0);
+    }
+  }
+  if(top) context.drawImage(top,0,0,w,h);
+  if(!person.hands||(!top&&!bottom))return;
+  layerCtx.clearRect(0,0,w,h);
+  for(const [id,img] of [[bottomId,bottom],[topId,top]]) if(img) {
+    layerCtx.globalCompositeOperation=byId.get(id).fingerLayer===false?'destination-out':'source-over';
+    layerCtx.drawImage(img,0,0,w,h);
+  }
+  layerCtx.globalCompositeOperation='source-in';layerCtx.drawImage(person.hands,0,0,w,h);
+  layerCtx.globalCompositeOperation='source-over';context.drawImage(layer,0,0);
+}
+function updateCards() {
+  for(const btn of byDom('garments').children) btn.setAttribute('aria-pressed',String(current[slot]!=null&&btn.dataset.itemId===String(current[slot])));
+}
+function prepareLooks() {
+  for(const look of data.eightLooks||[]) {
+    const button=document.createElement('button');
+    button.type='button';button.dataset.eightLook=look.id;button.textContent=look.id;
+    button.setAttribute('aria-label','第 '+look.id+' 套，'+title(look));
+    button.addEventListener('click',()=>{current={top:look.top,bottom:look.bottom};choose()});
+    byDom('eightLookButtons').append(button);
+  }
+  byDom('eightLookPicker').hidden=!data.eightLooks?.length;
+}
+function updateEvidence() {
+  for(const button of byDom('eightLookButtons').children) {
+    const look=data.eightLooks.find(entry=>entry.id===button.dataset.eightLook);
+    button.setAttribute('aria-pressed',String(look.top===current.top&&look.bottom===current.bottom));
+  }
+  const notes=byDom('evidenceNotes');
+  notes.replaceChildren();
+  for(const slot of ['top','bottom']) {
+    const item=byId.get(current[slot]);
+    if(!item?.observed)continue;
+    const block=document.createElement('section');
+    const heading=document.createElement('strong');heading.textContent=item.name;block.append(heading);
+    for(const [label,entries] of [['可见',item.observed],['排除',item.excluded],['待确认',item.unknown]]) {
+      const line=document.createElement('p');line.textContent=label+' · '+entries.join('、');block.append(line);
+    }
+    notes.append(block);
+  }
+  byDom('eightEvidence').hidden=!notes.childElementCount;
+  byDom('eightEvidence').querySelector('summary').textContent=[current.top,current.bottom].some(id=>byId.get(id)?.status==='review')?'含待确认款式 · 查看依据':'查看款式依据';
+}
+function renderList() {
+  const grid=byDom('garments');grid.replaceChildren();grid.setAttribute('aria-label',slotName[slot]+'单品');
+  for(const i of items.filter(i=>i.slot===slot)) {
+    const button=document.createElement('button');button.type='button';button.className='garment';button.dataset.itemId=i.id;
+    const plate=document.createElement('span');plate.className='plate';
+    const image=document.createElement('img');image.alt='';image.src=thumbs.get(i.id);plate.append(image);
+    const name=document.createElement('span');name.className='item-name';name.textContent=i.name;
+    button.append(plate,name);button.addEventListener('click',()=>{current[slot]=i.id;choose()});grid.append(button);
+  }
+  updateCards();
+}
+function renderSaved() {
+  const list=byDom('savedList');list.replaceChildren();byDom('savedSection').hidden=!saved.length;
+  saved.forEach((look,idx)=>{
+    const b=document.createElement('button');b.type='button';b.dataset.savedIndex=idx;
+    const label=document.createElement('span');label.textContent=title(look);
+    const action=document.createElement('small');action.textContent='穿上';
+    b.append(label,action);b.addEventListener('click',()=>{current={...look};choose();announce('已穿上保存的搭配')});list.append(b);
+  });
+}
+function update() {
+  if(!ready)return;
+  draw(ctx,current.top,current.bottom);
+  stage.setAttribute('aria-label',title(current)||'未穿衣的人台全身预览');
+  byDom('topName').textContent=byId.get(current.top)?.name||'未穿';
+  byDom('bottomName').textContent=byId.get(current.bottom)?.name||'未穿';
+  byDom('originalLookButton').hidden=current.top!=='eight-02-top'||!data.masterLook02;
+  const missing=[current.top,current.bottom].filter(notRegistered).map(id=>byId.get(id).name);
+  byDom('poseNote').textContent=missing.length?'仅在 F06 校准，当前隐藏：'+missing.join('、'):'';
+  byDom('posePicker').value=poseId;
+  updateEvidence();
+  const isBare=current.top==null&&current.bottom==null;
+  byDom('clearLook').disabled=isBare;byDom('saveLook').disabled=isBare;
+  byDom('removeSlot').textContent='脱下'+slotName[slot];byDom('removeSlot').disabled=current[slot]==null;updateCards();
+}
+function choose() {announce('');update();persist()}
+function followLookLink(){
+  const requested=new URLSearchParams(location.hash.slice(1)).get('look')||new URLSearchParams(location.search).get('look');
+  const linked=data.eightLooks?.find(e=>e.id===requested);
+  if(linked){current={top:linked.top,bottom:linked.bottom};poseId=data.template;update();}
+}
+window.addEventListener('hashchange',()=>{if(ready)followLookLink()});
+byDom('posePicker').addEventListener('change',()=>{poseId=byDom('posePicker').value;choose()});
+byDom('originalLookButton').addEventListener('click',()=>{
+  if(!byDom('masterLookPhoto').hasAttribute('src'))byDom('masterLookPhoto').src=data.masterLook02;
+  if(!byDom('originalLookPhoto').hasAttribute('src'))byDom('originalLookPhoto').src=data.referenceLook02;
+  byDom('priorComparison').open=false;
+  byDom('originalLookDialog').showModal();
+});
+function selectSlot(next) {
+  slot=next;byDom('importSlot').value=slot;
+  document.querySelectorAll('[data-slot]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slot===slot)));
+  renderList();update();
+}
+for(const btn of document.querySelectorAll('[data-slot]')) btn.addEventListener('click',()=>{
+  if(ready) selectSlot(btn.dataset.slot);
+});
+byDom('importFile').addEventListener('change',()=>{
+  const file=byDom('importFile').files[0];
+  byDom('importName').value=file?file.name.replace(/\.[^.]+$/,'').slice(0,64):'';
+  byDom('importFeedback').textContent='';
+});
+byDom('importForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const file=byDom('importFile').files[0], category=byDom('importSlot').value;
+  const action=byDom('importItem'), feedback=byDom('importFeedback');
+  if(!ready||action.disabled||!file) return;
+  const name=byDom('importName').value.trim()||file.name.replace(/\.[^.]+$/,'').slice(0,64)||'新单品';
+  action.disabled=true;feedback.textContent='正在读取图层…';
+  try {
+    const {blob,bytes,src,image}=await readLayer(file);
+    let item=items.find(other=>other.slot===category&&other.src===src);
+    const duplicate=Boolean(item);
+    if(!item) {
+      const subtle=globalThis.crypto?.subtle;
+      const hash=subtle?Array.from(new Uint8Array(await subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join(''):Date.now()+'-'+Math.random().toString(36).slice(2);
+      const record={id:'local-'+category+'-'+hash,name,slot:category,blob,created:Date.now()};
+      const thumb=generateThumb({src},image);
+      await storeCustom(record,src);
+      addCustom(record,src,image,thumb);item=byId.get(record.id);
+    }
+    current[category]=item.id;selectSlot(category);choose();
+    feedback.textContent=duplicate?'该单品已在衣库中，已穿上。':'已入库并穿上。';
+    byDom('importFile').value='';byDom('importName').value='';
+  } catch(error) {feedback.textContent=error.message||'无法读取这个 PNG 图层。'}
+  finally {action.disabled=false}
+});
+byDom('clearLook').addEventListener('click',()=>{current={top:null,bottom:null};choose()});
+byDom('removeSlot').addEventListener('click',()=>{current[slot]=null;choose()});
+byDom('saveLook').addEventListener('click',()=>{
+  if(saved.some(s=>s.top===current.top&&s.bottom===current.bottom)){announce('这套搭配已经保存');return}
+  saved.unshift({...current});const kept=persist();renderSaved();announce(kept?'搭配已保存到本机':'搭配已存到本次会话，当前浏览器不允许本地保存');
+});
+const photoEngine=window.PhotoLayer;
+const photoVariants=new Map((photoEngine?.variants||[]).map(entry=>[entry.id,entry]));
+let localAI=false;
+let photoDraft=null,photoRevision=0,previewRevision=0,photoPreviewLayer=null,photoSaving=false;
+const photoStatus=message=>{byDom('photoStatus').textContent=message};
+function normalizedColor(value) {
+  const hex=String(value||'').trim().replace(/^#/,'');
+  return /^[0-9a-f]{6}$/i.test(hex)?'#'+hex.toLowerCase():null;
+}
+function hexColor(rgb) {
+  return '#'+rgb.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+}
+function setPhotoColor(value,description) {
+  byDom('photoColor').value=value;byDom('photoHex').value=value;
+  byDom('photoColorNote').textContent=description;
+}
+function photoSignature(bytes) {
+  const has=(offset,signature)=>signature.every((v,i)=>bytes[offset+i]===v);
+  return has(0,[255,216,255])||has(0,[137,80,78,71,13,10,26,10])||
+         (has(0,[82,73,70,70])&&has(8,[87,69,66,80]));
+}
+async function sourceHash(file) {
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  if(globalThis.crypto?.subtle) {
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    return Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
+  }
+  // Offline readers without Web Crypto still need a repeatable content key.
+  let first=2166136261,second=5381;
+  for(const byte of bytes){first=Math.imul(first^byte,16777619);second=(Math.imul(second,33)^byte)>>>0}
+  return 'local-'+bytes.length+'-'+(first>>>0).toString(16)+'-'+second.toString(16);
+}
+function scaledPhoto(image,canvas,longest) {
+  const ratio=Math.min(1,longest/Math.max(image.naturalWidth,image.naturalHeight));
+  canvas.width=Math.max(1,Math.round(image.naturalWidth*ratio));
+  canvas.height=Math.max(1,Math.round(image.naturalHeight*ratio));
+  const g=canvas.getContext('2d',{willReadFrequently:true});
+  g.clearRect(0,0,canvas.width,canvas.height);g.drawImage(image,0,0,canvas.width,canvas.height);
+  return g;
+}
+function centralSwatch(preview) {
+  const w=preview.width,h=preview.height;
+  const p=preview.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+  const clusters=new Map();
+  // Group neutral fabrics by lightness so that black, grey and white remain possible suggestions.
+  for(let y=Math.floor(h*.23);y<Math.ceil(h*.75);y+=2) {
+    for(let x=Math.floor(w*.29);x<Math.ceil(w*.71);x+=2) {
+      const offset=4*(y*w+x);
+      if(p[offset+3]<145) continue;
+      const [r,g,b]=p.subarray(offset,offset+3);
+      const neutral=Math.max(r,g,b)-Math.min(r,g,b)<17;
+      const key=neutral?'n'+Math.floor((r+g+b)/60):[r>>5,g>>5,b>>5].join('.');
+      const value=clusters.get(key)||[0,0,0,0];
+      value[0]+=r;value[1]+=g;value[2]+=b;value[3]++;clusters.set(key,value);
+    }
+  }
+  const most=[...clusters.values()].sort((a,b)=>b[3]-a[3])[0];
+  return most?hexColor(most.slice(0,3).map(v=>v/most[3])):null;
+}
+function updatePhotoControls() {
+  const variant=byDom('photoVariant').value,closure=byDom('photoClosure');
+  const skirt=variant==='pleated-skirt';
+  for(const option of closure.options) option.disabled=skirt&&['buttons','zip'].includes(option.value);
+  if(closure.selectedOptions[0]?.disabled) closure.value='unknown';
+  byDom('photoClosureNote').hidden=!skirt;
+  byDom('photoAI').disabled=!localAI||!photoDraft||photoDraft.aiBusy||photoSaving;
+  byDom('photoSave').disabled=!photoDraft||!photoPreviewLayer||photoDraft.aiBusy||photoSaving;
+  byDom('photoFile').disabled=photoSaving;byDom('photoOptions').inert=photoSaving;
+}
+async function refreshPhotoPreview() {
+  const token=++previewRevision;
+  photoPreviewLayer=null;byDom('photoResultGroup').hidden=true;
+  updatePhotoControls();
+  const variant=byDom('photoVariant').value,color=normalizedColor(byDom('photoHex').value);
+  if(!photoDraft||!photoVariants.has(variant)||!color) return;
+  const attributes={variant,color,closure:byDom('photoClosure').value};
+  try {
+    const canvas=await photoEngine.render(attributes,images);
+    if(token!==previewRevision) return;
+    if(!canvas||canvas.width!==405||canvas.height!==720) throw Error('近似款图层尺寸异常，请重新选择版型。');
+    const thumb=generateThumb({src:''},canvas);
+    if(!thumb) throw Error('这个版型未生成可见的服装。');
+    photoPreviewLayer={attributes,canvas,thumb};
+    byDom('photoResult').src=thumb;byDom('photoResultGroup').hidden=false;
+    updatePhotoControls();
+  } catch(error) {if(token===previewRevision) photoStatus(error.message||'无法绘制这个版型。')}
+}
+async function selectPhoto() {
+  const revision=++photoRevision;
+  const file=byDom('photoFile').files[0];
+  photoDraft=null;photoPreviewLayer=null;previewRevision++;
+  byDom('photoOptions').hidden=true;byDom('photoPair').hidden=true;
+  byDom('photoResultGroup').hidden=true;byDom('photoVariant').value='';
+  byDom('photoClosure').value='unknown';byDom('photoName').value='';updatePhotoControls();
+  if(!file){photoStatus('');return}
+  photoStatus('正在读取照片…');
+  let url;
+  try {
+    if(!photoSignature(new Uint8Array(await file.slice(0,12).arrayBuffer()))) throw Error('请选择 JPEG、PNG 或 WebP 照片。');
+    url=URL.createObjectURL(file);
+    const [image,hash]=await Promise.all([loadImage(url),sourceHash(file)]);
+    if(revision!==photoRevision) return;
+    const preview=byDom('photoPreview');
+    scaledPhoto(image,preview,384);
+    const suggested=centralSwatch(preview);
+    photoDraft={file,image,hash,suggestedColor:suggested,touched:new Set(),aiBusy:false,observation:null};
+    if(suggested) setPhotoColor(suggested,'主色取自照片中央，请比对衣身。');
+    else {byDom('photoHex').value='';byDom('photoColorNote').textContent='中央没有清晰的衣身颜色，请手动选色。'}
+    byDom('photoPair').hidden=false;byDom('photoOptions').hidden=false;
+    photoStatus('请选择与照片最接近的版型。');updatePhotoControls();
+  } catch(error) {if(revision===photoRevision) photoStatus(error.message||'照片未能读取。')}
+  finally {if(url) URL.revokeObjectURL(url)}
+}
+byDom('photoPreview').addEventListener('click',event=>{
+  if(!photoDraft) return;
+  const c=event.currentTarget,rect=c.getBoundingClientRect();
+  const x=Math.min(c.width-1,Math.max(0,Math.floor((event.clientX-rect.left)*c.width/rect.width)));
+  const y=Math.min(c.height-1,Math.max(0,Math.floor((event.clientY-rect.top)*c.height/rect.height)));
+  const pixel=c.getContext('2d',{willReadFrequently:true}).getImageData(x,y,1,1).data;
+  if(pixel[3]<145){photoStatus('这里是透明背景，请点衣服内部。');return}
+  photoDraft.touched.add('color');setPhotoColor(hexColor(Array.from(pixel.slice(0,3))),'已从点选的位置取色。');refreshPhotoPreview();
+});
+for(const id of ['photoVariant','photoClosure','photoHex','photoColor']) {
+  byDom(id).addEventListener(id==='photoVariant'||id==='photoClosure'?'change':'input',()=>{
+    if(!photoDraft) return;
+    const field=id==='photoVariant'?'variant':id==='photoClosure'?'closure':'color';
+    photoDraft.touched.add(field);
+    if(id==='photoColor') setPhotoColor(byDom(id).value,'已手动选择主色。');
+    if(id==='photoHex') {
+      const color=normalizedColor(byDom(id).value);
+      if(color) byDom('photoColor').value=color;
+      byDom('photoColorNote').textContent=color?'已手动设置主色。':'请输入六位十六进制色号，例如 #826b59。';
+    }
+    photoStatus(byDom('photoVariant').value?'请核对近似款预览后入库。':'请选择与照片最接近的版型。');
+    refreshPhotoPreview();
+  });
+}
+byDom('photoFile').addEventListener('change',selectPhoto);
+byDom('photoAI').addEventListener('click',async()=>{
+  const draft=photoDraft;
+  if(!localAI||!draft||draft.aiBusy||photoSaving) return;
+  draft.aiBusy=true;updatePhotoControls();photoStatus('正在使用本机视觉模型读取照片…');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),150000);
+  try {
+    const c=document.createElement('canvas');
+    const g=scaledPhoto(draft.image,c,896);
+    g.globalCompositeOperation='destination-over';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+    const response=await fetch('/api/garment-observation',{
+      method:'POST',headers:{'Content-Type':'application/json'},redirect:'error',signal:controller.signal,
+      body:JSON.stringify({image:c.toDataURL('image/jpeg',.80),variants:[...photoVariants.values()].map(({id,name,slot})=>({id,name,slot}))})
+    });
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok) throw Error(result.error||'本机 AI 服务未就绪。');
+    if(!Object.hasOwn(result,'variant')||!Object.hasOwn(result,'closure')) throw Error('本机 AI 返回的数据不完整。');
+    if(photoDraft!==draft) return;
+    const fields={variant:'版型',color:'主色',closure:'门襟',hem:'下摆',sleeves:'袖型',pattern:'花纹'};
+    const uncertain=new Set(Array.isArray(result.uncertain)?result.uncertain.filter(field=>Object.hasOwn(fields,field)):[]);
+    const color=normalizedColor(result.color);
+    const variant=photoVariants.has(result.variant)?result.variant:null;
+    const closure=['buttons','zip','none','unknown'].includes(result.closure)?result.closure:'unknown';
+    if(!variant) uncertain.add('variant');
+    if(!color) uncertain.add('color');
+    if(closure==='unknown') uncertain.add('closure');
+    if(variant==='pleated-skirt'&&['buttons','zip'].includes(closure)) uncertain.add('closure');
+    draft.observation={variant,color,closure,uncertain:[...uncertain]};
+    if(!draft.touched.has('variant')) byDom('photoVariant').value=uncertain.has('variant')?'':variant;
+    if(!draft.touched.has('color')&&color&&!uncertain.has('color')) setPhotoColor(color,'主色来自本机 AI 建议，可点击原照片重新取色。');
+    if(!draft.touched.has('closure')) byDom('photoClosure').value=uncertain.has('closure')?'unknown':closure;
+    if(byDom('photoVariant').value==='pleated-skirt'&&['buttons','zip'].includes(closure)) uncertain.add('closure');
+    const unclear=[...uncertain].map(key=>fields[key]).join('、');
+    photoStatus(unclear?'请核对 AI 建议，尚待确认的细节有'+unclear+'。':'本机 AI 已给出建议，请核对后入库。');
+    await refreshPhotoPreview();
+  } catch(error) {
+    if(photoDraft===draft) photoStatus((error.name==='AbortError'?'本机 AI 未在时限内返回。':error.message==='Failed to fetch'?'未能连接本机 AI 服务。':error.message)+' 仍可手动选择属性。');
+  } finally {
+    clearTimeout(timer);draft.aiBusy=false;
+    if(photoDraft===draft) updatePhotoControls();
+  }
+});
+byDom('photoForm').addEventListener('submit',async event=>{
+  event.preventDefault();
+  const draft=photoDraft,preview=photoPreviewLayer;
+  if(!ready||!draft||!preview||draft.aiBusy||photoSaving) return;
+  const {variant,color,closure}=preview.attributes,model=photoVariants.get(variant);
+  const renderer=photoEngine.version||'photo-layer-v1',pose=data.template||'fixed-female';
+  const id='photo-'+[renderer,pose,draft.hash,variant,color.slice(1),closure].map(encodeURIComponent).join('_');
+  photoSaving=true;updatePhotoControls();photoStatus('正在保存近似款…');
+  try {
+    const duplicate=byId.has(id);
+    if(!duplicate) {
+      const name=(byDom('photoName').value.trim()||model.name)+' · 近似款';
+      const blob=await new Promise((resolve,reject)=>preview.canvas.toBlob(value=>value?resolve(value):reject(Error('图层导出失败。')),'image/png'));
+      const src=await readDataURL(blob);
+      const approximation={sourceName:draft.file.name,sourceHash:draft.hash,pose,renderer,
+        attributes:{variant,color,closure},confirmed:true,edited:[...draft.touched],
+        suggestedColor:draft.suggestedColor,observation:draft.observation};
+      const record={id,slot:model.slot,name,blob,created:Date.now(),approximation,fingerLayer:model.fingerLayer};
+      const image=await loadImage(src);
+      await storeCustom(record,src);
+      addCustom(record,src,image,preview.thumb);
+    }
+    current[model.slot]=id;selectSlot(model.slot);choose();
+    photoStatus(duplicate?'这件近似款已在衣库，已重新穿上。':'近似款已入库并穿上。');
+  } catch(error) {photoStatus(error.message||'近似款未能保存，请重试。')}
+  finally {photoSaving=false;updatePhotoControls()}
+});
+function enablePhotoImport() {
+  if(!photoVariants.size||typeof photoEngine.render!=='function') return;
+  const select=byDom('photoVariant');
+  for(const variant of photoVariants.values()) select.add(new Option(variant.name,variant.id));
+  byDom('photoDetails').hidden=false;
+  if(!/^https?:$/.test(location.protocol)||!['127.0.0.1','localhost'].includes(location.hostname))return;
+  let checking=false;
+  async function checkWhenOpen(){
+    if(!byDom('photoDetails').open||checking)return;
+    checking=true;
+    let message='';
+    try{
+      const response=await fetch('/api/fitting-capabilities',{
+        headers:{Accept:'application/json'},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(4000)
+      });
+      const capabilities=response.ok&&/^application\/json\b/i.test(response.headers.get('content-type')||'')?await response.json():null;
+      const vision=capabilities?.service==='yixu-fixed-fitting'&&capabilities.version===1?capabilities.vision:null;
+      localAI=vision?.status==='ready';
+      if(vision&&!localAI)message=vision.message||'本机识别暂时不可用，可手动选择属性。';
+    }catch{localAI=false;}
+    finally{
+      checking=false;byDom('photoAI').hidden=!localAI;
+      byDom('photoAIHint').hidden=!message;byDom('photoAIHint').textContent=message;
+      updatePhotoControls();
+    }
+  }
+  byDom('photoDetails').addEventListener('toggle',checkWhenOpen);
+  checkWhenOpen();
+}
+const catalogFields=['material','pattern','length','fit','closure'];
+const catalogControl=field=>byDom('catalog'+field[0].toUpperCase()+field.slice(1));
+const fieldNames={material:'材质',pattern:'图案',length:'长度',fit:'松紧',closure:'门襟'};
+const optionNames={unknown:'看不清',wool:'毛呢感',suiting:'西装料',quilted:'绗缝',fur:'毛绒',knit:'针织',smooth:'平滑布面',solid:'纯色',windowpane:'窗格','diagonal-plaid':'斜格',
+  mini:'短款',knee:'及膝',hip:'及臀',thigh:'大腿中段',ankle:'及踝',slim:'修身',regular:'合体',relaxed:'宽松',flared:'外展',wide:'阔型',
+  buttons:'纽扣','double-breasted':'双排扣',zip:'拉链',none:'无外露门襟'};
+let catalogFamilies=[],catalogPhoto=null,catalogFileTurn=0,catalogBusy=false;
+function fillFamilies() {
+  const select=byDom('catalogFamily');select.replaceChildren(new Option('选择版型',''));
+  for(const f of catalogFamilies.filter(f=>f.slot===byDom('catalogSlot').value)) select.add(new Option(f.name,f.id));
+}
+function setCatalogBusy(busy){
+  catalogBusy=busy;
+  byDom('catalogAI').disabled=busy||!catalogPhoto;
+  byDom('catalogSave').disabled=busy||!catalogPhoto;
+}
+async function registerItem(record) {
+  if(!slotName[record.slot]||!record.src||new URL(record.src,location.href).origin!==location.origin)throw Error('读取衣物图层失败。');
+  const prior=byId.get(record.id);
+  const same=prior?.src===record.src&&prior?.digest===record.digest;
+  const [img,parallel]=same?[images.get(record.id),parallelImages.get(record.id)]:await Promise.all([loadImage(record.src),record.parallelSrc?loadImage(record.parallelSrc):null]);
+  if(prior)items[items.indexOf(prior)]=record;else items.push(record);
+  byId.set(record.id,record);images.set(record.id,img);thumbs.set(record.id,generateThumb(record,img));
+  if(!same){parallelImages.delete(record.id);warped.delete(record.id);fixedLayers.delete(record.id);}
+  if(parallel)parallelImages.set(record.id,parallel);
+}
+byDom('catalogDetails').addEventListener('toggle',async()=>{
+  if(!byDom('catalogDetails').open)return;
+  let message='本机识别暂不可用，可按照片手动确认。';
+  try{
+    const response=await fetch('/api/fitting-capabilities',{cache:'no-store',signal:AbortSignal.timeout(5000)});
+    const result=await response.json();const available=result?.service==='yixu-fixed-fitting'&&result.vision?.status==='ready';
+    byDom('catalogAI').hidden=!available;
+    message=available?'':(result.vision?.message||message);
+  }catch{byDom('catalogAI').hidden=true;}
+  byDom('catalogAIHint').hidden=!message;byDom('catalogAIHint').textContent=message;
+});
+async function loadCatalog() {
+  if(!['localhost','127.0.0.1'].includes(location.hostname)||location.protocol!=='http:')return;
+  try{
+    const response=await fetch('/api/wardrobe-v2',{cache:'no-store',signal:AbortSignal.timeout(6000)});
+    if(!response.ok||!(response.headers.get('content-type')||'').includes('application/json'))return;
+    const meta=await response.json();
+    if(meta.version!==2||!Array.isArray(meta.families)||!Array.isArray(meta.items)) return;
+    catalogFamilies=meta.families;fillFamilies();
+    for(const field of catalogFields){
+      const select=catalogControl(field);
+      for(const value of meta.options[field])select.add(new Option(optionNames[value]||value,value));
+      select.value='unknown';
+    }
+    byDom('catalogDetails').hidden=false;setCatalogBusy(false);
+    const loads=await Promise.allSettled(meta.items.map(registerItem));
+    if(loads.some(r=>r.status==='rejected'))byDom('catalogMessage').textContent='部分已入库图层暂时未能读取。';
+  }catch{ /* file:// and standalone exports keep the embedded wardrobe available. */ }
+}
+byDom('catalogSlot').addEventListener('change',fillFamilies);
+byDom('catalogFile').addEventListener('change',async()=>{
+  const turn=++catalogFileTurn,file=byDom('catalogFile').files[0],preview=byDom('catalogFilePreview');
+  catalogPhoto=null;preview.hidden=true;preview.removeAttribute('src');setCatalogBusy(false);
+  byDom('catalogMessage').textContent='';byDom('catalogName').value='';byDom('catalogFamily').value='';
+  for(const field of catalogFields)catalogControl(field).value='unknown';
+  byDom('catalogStatus').value='review';
+  if(!file)return;
+  try{
+    if(file.size>10*1024*1024)throw Error('请选择 10 MB 以内的 JPG、PNG 或 WebP 照片。');
+    const header=new Uint8Array(await file.slice(0,16).arrayBuffer());
+    if(!photoSignature(header))throw Error('请选择 JPG、PNG 或 WebP 照片。');
+    const type=header[0]===255?'image/jpeg':header[0]===137?'image/png':'image/webp';
+    const [src,hash]=await Promise.all([readDataURL(file.slice(0,file.size,type)),sourceHash(file)]);
+    const image=await loadImage(src);
+    if(turn!==catalogFileTurn)return;
+    catalogPhoto={src,hash};preview.src=src;preview.hidden=false;
+    const small=document.createElement('canvas');scaledPhoto(image,small,768);catalogPhoto.sample=small;
+    catalogPhoto.preview=small.toDataURL('image/jpeg',.87);
+    const color=centralSwatch(small);
+    if(color)byDom('catalogColor').value=color;
+    setCatalogBusy(false);
+  }catch(e){if(turn===catalogFileTurn)byDom('catalogMessage').textContent=e.message;}
+});
+byDom('catalogFilePreview').addEventListener('click',event=>{
+  const canvas=catalogPhoto?.sample;
+  if(!canvas)return;
+  const box=event.currentTarget.getBoundingClientRect();
+  const x=Math.max(0,Math.min(canvas.width-1,Math.floor((event.clientX-box.left)*canvas.width/box.width)));
+  const y=Math.max(0,Math.min(canvas.height-1,Math.floor((event.clientY-box.top)*canvas.height/box.height)));
+  const x0=Math.max(0,x-2),y0=Math.max(0,y-2),sizeX=Math.min(5,canvas.width-x0),sizeY=Math.min(5,canvas.height-y0);
+  const pixels=canvas.getContext('2d').getImageData(x0,y0,sizeX,sizeY).data;
+  const rgb=[0,1,2].map(ch=>{const samples=[];for(let i=ch;i<pixels.length;i+=4)samples.push(pixels[i]);return samples.sort((a,b)=>a-b)[Math.floor(samples.length/2)]});
+  byDom('catalogColor').value=hexColor(rgb);
+});
+async function catalogRequest(route,payload) {
+  const response=await fetch(route,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)});
+  const result=await response.json();if(!response.ok)throw Error(result.error||'请求未能完成。');return result;
+}
+byDom('catalogAI').addEventListener('click',async()=>{
+  const photo=catalogPhoto;if(!photo||catalogBusy)return;
+  setCatalogBusy(true);byDom('catalogMessage').textContent='识别中…';
+  try{
+    const slot=byDom('catalogSlot').value;
+    const obs=await catalogRequest('/api/wardrobe-v2/observe',{image:photo.preview,slot});
+    if(photo!==catalogPhoto||slot!==byDom('catalogSlot').value)return;
+    photo.observation=obs;
+    if(catalogFamilies.some(f=>f.id===obs.family&&f.slot===slot))byDom('catalogFamily').value=obs.family;
+    for(const field of catalogFields)catalogControl(field).value=obs[field]||'unknown';
+    if(normalizedColor(obs.color))byDom('catalogColor').value=normalizedColor(obs.color);
+    byDom('catalogName').value=obs.name||'';byDom('catalogStatus').value='review';
+    byDom('catalogMessage').textContent='请核对版型和可见特征后入库。';
+  }catch(e){if(photo===catalogPhoto)byDom('catalogMessage').textContent=e.message+' 可手动确认。';}
+  finally{if(photo===catalogPhoto)setCatalogBusy(false);}
+});
+byDom('catalogForm').addEventListener('submit',async event=>{
+  event.preventDefault();const photo=catalogPhoto;if(!photo||catalogBusy)return;
+  const family=catalogFamilies.find(f=>f.id===byDom('catalogFamily').value),color=byDom('catalogColor').value;
+  if(!family)return;
+  const observed=[family.name,'主色 '+color],unknown=[];
+  const obs={slot:family.slot,family:family.id,name:byDom('catalogName').value.trim()||family.name,color,status:byDom('catalogStatus').value,observed,unknown,excluded:[]};
+  for(const field of catalogFields){
+    const v=catalogControl(field).value||'unknown';obs[field]=v;
+    if(v==='unknown')unknown.push(fieldNames[field]+'待确认');else observed.push(optionNames[v]||v);
+  }
+  const suggestion=photo.observation;
+  if(suggestion?.slot===obs.slot && suggestion.family===obs.family){
+    obs.excluded=Array.isArray(suggestion.excluded)?suggestion.excluded:[];
+    const sameFields=catalogFields.every(f=>(suggestion[f]||'unknown')===obs[f]);
+    if(sameFields){
+      if(suggestion.design)obs.design=suggestion.design;
+      obs.unknown=[...new Set([...unknown,...(suggestion.unknown||[])])];
+      if(normalizedColor(suggestion.color)===obs.color.toLowerCase())
+        obs.observed=[...new Set([...observed,...(suggestion.observed||[])])];
+    }
+  }
+  setCatalogBusy(true);byDom('catalogMessage').textContent='正在生成并保存单品…';
+  try{
+    const result=await catalogRequest('/api/wardrobe-v2',{image:photo.src,sourceHash:/^[a-f0-9]{64}$/.test(photo.hash)?photo.hash:undefined,observation:obs});
+    const before=byId.get(result.item.id);
+    await registerItem(result.item);
+    if(photo!==catalogPhoto){renderList();return;}
+    current[family.slot]=result.item.id;selectSlot(family.slot);choose();
+    byDom('catalogMessage').textContent=before?(before.digest===result.item.digest?'该衣物已在库，已穿上。':'已更新衣物并穿上。'):'已入库并穿上。';
+  }catch(e){if(photo===catalogPhoto)byDom('catalogMessage').textContent=e.message;}
+  finally{if(photo===catalogPhoto)setCatalogBusy(false);}
+});
+(async()=>{
+  try {
+    base=await posePlate(data.base);
+    ctx.drawImage(base,0,0,stage.width,stage.height);
+    const decoded=await Promise.all(items.map(async i=>[i,await loadImage(i.src)]));
+    if(data.arms) arms=await posePlate(data.arms);
+    if(data.hands) hands=await posePlate(data.hands);
+    for(const [i,image] of decoded){images.set(i.id,image);thumbs.set(i.id,generateThumb(i,image))}
+    await Promise.all(items.filter(i=>i.parallelSrc).map(async i=>parallelImages.set(i.id,await loadImage(i.parallelSrc))));
+    if(data.alternatePose){
+      const p=data.alternatePose,[b,a,h]=await Promise.all([p.base,p.arms,p.hands].map(posePlate));
+      male={...p,base:b,arms:a,hands:h};byDom('posePicker').add(new Option(p.name,p.id));byDom('posePicker').disabled=false;
+    }
+    await Promise.all([restoreCloset(),loadCatalog()]);restoreState();
+    followLookLink();
+    ready=true;byDom('importItem').disabled=false;prepareLooks();renderList();renderSaved();update();enablePhotoImport();
+  } catch {announce('试穿图片未能打开，请重新打开完整的试衣间文件。')}
+})();
+</script></body></html>

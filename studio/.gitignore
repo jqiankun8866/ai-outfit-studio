@@ -1,0 +1,9 @@
+node_modules/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.local
+npm-debug.log*
+/work/wardrobe-v2/reference/eight-looks.png
+/work/wardrobe-v2/reference/look02-cape.png
