@@ -1,0 +1,605 @@
+[
+  {
+    "id": "eight-01-top",
+    "look": 1,
+    "slot": "top",
+    "name": "烟灰翻领双排扣中长外套",
+    "family": "lapel-coat",
+    "color": "#85817E",
+    "pattern": "solid",
+    "material": "wool",
+    "length": "thigh",
+    "fit": "relaxed",
+    "closure": "double-breasted",
+    "observed": [
+      "大翻驳领",
+      "两侧深色扣列",
+      "直落的宽身外廓"
+    ],
+    "unknown": [
+      "腰部被手臂与前襟遮住，口袋形状和背部结构不明",
+      "毛呢仅是表面观感"
+    ],
+    "excluded": [
+      "发丝、手部与内搭领口"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 0,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-01-bottom",
+    "look": 1,
+    "slot": "bottom",
+    "name": "炭灰宽褶及膝裙",
+    "family": "pleated-skirt",
+    "color": "#4C4B50",
+    "pattern": "solid",
+    "material": "suiting",
+    "length": "knee",
+    "fit": "flared",
+    "closure": "unknown",
+    "observed": [
+      "深灰裙摆",
+      "数条宽纵褶",
+      "裙摆在膝部附近"
+    ],
+    "unknown": [
+      "外套覆盖裙腰、上半部的褶数与开合方式"
+    ],
+    "excluded": [
+      "灰色连裤袜、皮鞋、外套下摆"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 0,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-02-top",
+    "look": 2,
+    "slot": "top",
+    "name": "浅驼色斗篷式外套",
+    "designKey": "look02-cape",
+    "styleKey": "look02-cape",
+    "design": {
+      "buttonLayout": "horizontal-pair",
+      "neckDetail": "fur-collar-or-wrap",
+      "neckAttachment": "unknown",
+      "capeSideLength": "near-hem",
+      "sleevePosition": "in-front",
+      "sleeveLength": "wrist"
+    },
+    "family": "cape",
+    "color": "#C5B29B",
+    "pattern": "solid",
+    "material": "wool",
+    "length": "thigh",
+    "fit": "flared",
+    "closure": "buttons",
+    "observed": [
+      "浅驼色衣身",
+      "两侧披片从肩往外下垂至接近衣摆，内侧长袖在披片前露出至腕部",
+      "胸前可辨的两枚浅色圆扣横向同高",
+      "颈部浅色厚毛绒向胸前垂下"
+    ],
+    "unknown": [
+      "毛绒领是独立围领还是衣身组件不明",
+      "扣位仅能确认一对，胸前局部重叠，袖子与披片的连接方式未知"
+    ],
+    "excluded": [
+      "手、白色包及提手"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 270,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-02-bottom",
+    "look": 2,
+    "slot": "bottom",
+    "name": "暖米色垂地宽摆下装（裙裤待确认）",
+    "family": "long-drape",
+    "color": "#B4A18A",
+    "pattern": "solid",
+    "material": "smooth",
+    "length": "ankle",
+    "fit": "wide",
+    "closure": "unknown",
+    "observed": [
+      "浅米色",
+      "垂到鞋面",
+      "长而连续的纵向垂褶"
+    ],
+    "unknown": [
+      "腰臀与裆部被外套和包盖住，宽裤和长裙均可能",
+      "仅以没有裆缝的宽摆长下装显示"
+    ],
+    "excluded": [
+      "浅色绗缝手包、包带、鞋尖"
+    ],
+    "status": "review",
+    "needsReview": true,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 270,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-03-top",
+    "look": 3,
+    "slot": "top",
+    "name": "黑色收腰绗缝短夹克",
+    "designKey": "look03-puffer",
+    "styleKey": "look03-puffer",
+    "design": {
+      "neckDetail": "short-padded-collar",
+      "sleeveLength": "wrist",
+      "quiltLayout": "horizontal-torso-shaped-waist",
+      "hemShape": "nipped-and-flared",
+      "frontVisibility": "visible-center"
+    },
+    "family": "puffer",
+    "color": "#2A2A30",
+    "pattern": "solid",
+    "material": "quilted",
+    "length": "hip",
+    "fit": "slim",
+    "closure": "unknown",
+    "observed": [
+      "横向绗缝分区",
+      "腰部收窄，近髋下摆略张",
+      "前中线明显"
+    ],
+    "unknown": [
+      "前中开合件的结构不清，不确定是拉链还是隐藏门襟",
+      "填充材质未知"
+    ],
+    "excluded": [
+      "头发、手指、包带、腰下的深色衬层"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 540,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-03-bottom",
+    "look": 3,
+    "slot": "bottom",
+    "name": "炭黑斜格直身半裙",
+    "family": "straight-skirt",
+    "color": "#333339",
+    "pattern": "diagonal-plaid",
+    "material": "suiting",
+    "length": "knee",
+    "fit": "regular",
+    "closure": "unknown",
+    "observed": [
+      "暗色底布与两组斜向格线",
+      "轮廓接近直身",
+      "裙摆近膝"
+    ],
+    "unknown": [
+      "外套遮住裙腰，开合方式和后侧开衩未知"
+    ],
+    "excluded": [
+      "左侧手包和提手、黑色连裤袜和鞋"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 540,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-04-top",
+    "look": 4,
+    "slot": "top",
+    "name": "墨黑收腰外摆外套",
+    "family": "peplum-coat",
+    "color": "#232326",
+    "pattern": "solid",
+    "material": "wool",
+    "length": "hip",
+    "fit": "slim",
+    "closure": "buttons",
+    "observed": [
+      "深黑色翻叠领口",
+      "腰围收窄，下摆向外展开",
+      "可见棕色圆扣"
+    ],
+    "unknown": [
+      "手臂和手遮住下部扣位，完整扣数和下摆结构不明"
+    ],
+    "excluded": [
+      "手、黑色提包及金属件、黑色内搭"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 810,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-04-bottom",
+    "look": 4,
+    "slot": "bottom",
+    "name": "深灰宽褶及膝裙",
+    "family": "pleated-skirt",
+    "color": "#424145",
+    "pattern": "solid",
+    "material": "suiting",
+    "length": "knee",
+    "fit": "flared",
+    "closure": "unknown",
+    "observed": [
+      "外套下方露出深灰宽裙摆",
+      "左半侧能观察到纵向折面"
+    ],
+    "unknown": [
+      "包与裙子同为暗色，右边界和褶数不明",
+      "裙腰不明"
+    ],
+    "excluded": [
+      "黑色手提包及浅色圆饰、连裤袜、鞋"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 810,
+      "top": 0,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-05-top",
+    "look": 5,
+    "slot": "top",
+    "name": "灰褐长绒前片上装",
+    "family": "fur-vest",
+    "color": "#92877F",
+    "pattern": "solid",
+    "material": "fur",
+    "length": "hip",
+    "fit": "relaxed",
+    "closure": "unknown",
+    "observed": [
+      "灰褐色有毛向的长绒前片",
+      "衣身外侧和长袖较平滑",
+      "前片朝下变窄"
+    ],
+    "unknown": [
+      "毛绒前片是独立背心还是与长袖相连不明，画面按叠穿外观近似",
+      "天然或人造材质不明"
+    ],
+    "excluded": [
+      "头发、金属色手袋、手指"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 0,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-05-bottom",
+    "look": 5,
+    "slot": "bottom",
+    "name": "黑色落地阔腿裤",
+    "family": "wide-pants",
+    "color": "#29272A",
+    "pattern": "solid",
+    "material": "smooth",
+    "length": "ankle",
+    "fit": "wide",
+    "closure": "unknown",
+    "observed": [
+      "两条独立黑色宽裤腿",
+      "裤口落近鞋面",
+      "裤脚有少量堆褶"
+    ],
+    "unknown": [
+      "上半段裤腰和门襟被上装盖住"
+    ],
+    "excluded": [
+      "金属色手袋、垂下的手指和浅棕鞋尖"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 0,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-06-top",
+    "look": 6,
+    "slot": "top",
+    "name": "黑色横绗缝短外套",
+    "designKey": "look06-puffer",
+    "styleKey": "look06-puffer",
+    "design": {
+      "neckDetail": "occluded",
+      "sleeveLength": "wrist",
+      "quiltLayout": "puffed-sleeve-and-side",
+      "hemShape": "softly-flared",
+      "frontVisibility": "partially-occluded"
+    },
+    "family": "puffer",
+    "color": "#27272A",
+    "pattern": "solid",
+    "material": "quilted",
+    "length": "hip",
+    "fit": "regular",
+    "closure": "unknown",
+    "observed": [
+      "黑色蓬松衣身",
+      "袖部与腰侧可见横向填充分区",
+      "长度近髋"
+    ],
+    "unknown": [
+      "围巾遮盖胸前，领口和开合方式未知",
+      "胸前微小标识无法辨认"
+    ],
+    "excluded": [
+      "灰色针织围巾、黑色肩包、双手和下方灰色内层"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 270,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-06-bottom",
+    "look": 6,
+    "slot": "bottom",
+    "name": "黑色短衣边（单件归属待确认）",
+    "family": "short-hem",
+    "color": "#262529",
+    "pattern": "solid",
+    "material": "unknown",
+    "length": "mini",
+    "fit": "unknown",
+    "closure": "unknown",
+    "observed": [
+      "灰衣边下方另有一圈黑色短边",
+      "手指两边各有少量黑色布面"
+    ],
+    "unknown": [
+      "可能是短裙、短裤或内搭上衣的衣摆，尚不能确认独立下装",
+      "面料、腰线、裤裆、开合均不可见"
+    ],
+    "excluded": [
+      "灰衣边、十指、连裤袜及有毛靴口"
+    ],
+    "status": "review",
+    "needsReview": true,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 270,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-07-top",
+    "look": 7,
+    "slot": "top",
+    "name": "深咖翻领短夹克",
+    "family": "collared-jacket",
+    "color": "#392F2A",
+    "pattern": "solid",
+    "material": "smooth",
+    "length": "hip",
+    "fit": "regular",
+    "closure": "buttons",
+    "observed": [
+      "深咖短身",
+      "翻折尖领",
+      "下部有圆扣和分开的前摆"
+    ],
+    "unknown": [
+      "光照不足，面料成分、腰侧口袋结构和完整扣数未知"
+    ],
+    "excluded": [
+      "细斜包带、白色针织衣边、头发"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 540,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-07-bottom",
+    "look": 7,
+    "slot": "bottom",
+    "name": "咖米复线格纹褶裙",
+    "designKey": "look07-skirt",
+    "styleKey": "look07-skirt",
+    "design": {
+      "plaidLayout": "multi-stripe-grid",
+      "pleatShape": "broad-vertical",
+      "stripePalette": "cream-taupe-brown"
+    },
+    "family": "pleated-skirt",
+    "color": "#8C7B69",
+    "pattern": "windowpane",
+    "material": "suiting",
+    "length": "knee",
+    "fit": "flared",
+    "closure": "unknown",
+    "observed": [
+      "咖褐底色",
+      "深浅横竖线交织成多色大格",
+      "纵褶使局部格线偏转"
+    ],
+    "unknown": [
+      "腰口藏在白色衣摆后，闭合方式和真实格距未知"
+    ],
+    "excluded": [
+      "白色针织衣边、右侧包和提手、袜子、鞋"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 540,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-08-top",
+    "look": 8,
+    "slot": "top",
+    "name": "黑色立领感短外套",
+    "family": "stand-jacket",
+    "color": "#202125",
+    "pattern": "solid",
+    "material": "wool",
+    "length": "hip",
+    "fit": "regular",
+    "closure": "buttons",
+    "observed": [
+      "黑色上装",
+      "前中竖向闭合与几处深色扣",
+      "衣身到髋部"
+    ],
+    "unknown": [
+      "黑色高领可能属于内搭，外套真实领高未知",
+      "整排扣数和口袋结构不明"
+    ],
+    "excluded": [
+      "黑色肩带、包侧及头发"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 810,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  },
+  {
+    "id": "eight-08-bottom",
+    "look": 8,
+    "slot": "bottom",
+    "name": "石墨灰短褶裙",
+    "family": "pleated-skirt",
+    "color": "#646167",
+    "pattern": "solid",
+    "material": "suiting",
+    "length": "mini",
+    "fit": "flared",
+    "closure": "unknown",
+    "observed": [
+      "灰色短摆",
+      "能看见多个清晰纵褶",
+      "裙摆位于大腿上段"
+    ],
+    "unknown": [
+      "遮住的腰头、上部褶线与开合不明"
+    ],
+    "excluded": [
+      "黑外套衣摆、大腿皮肤、灰色袜口和黑靴"
+    ],
+    "status": "confirmed",
+    "needsReview": false,
+    "source": "codex-visual-review",
+    "sourceSha256": "672d255896c4a2364234aaad9ef2fa249b7da73f03e47052909e001d40caaad9",
+    "sourceRegion": {
+      "left": 810,
+      "top": 720,
+      "width": 270,
+      "height": 720
+    },
+    "schemaVersion": 1
+  }
+]

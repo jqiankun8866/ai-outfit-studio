@@ -1,0 +1,17 @@
+{
+  "name": "yixu-fitting-demo",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "jszip": "3.10.1",
+    "sharp": "0.35.5"
+  },
+  "scripts": {
+    "build": "node work/wardrobe-v2/run.cjs && node work/fixed-fitting/package.cjs",
+    "start": "node outputs/定姿试衣间/observe.mjs",
+    "test": "node --test fashion-studio/test/recommender.test.mjs fashion-studio/test/mobile-ranking.test.mjs work/wardrobe-v2/render/photo-master.test.cjs && node work/wardrobe-v2/observe/verify.cjs"
+  }
+}
